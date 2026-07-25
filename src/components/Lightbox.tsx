@@ -95,7 +95,7 @@ export default function Lightbox({ items }: { items: Entry[] }) {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-base/95 p-4 md:p-8"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-ink/95 p-4 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-label={entry.caption}
@@ -112,7 +112,7 @@ export default function Lightbox({ items }: { items: Entry[] }) {
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute -top-2 right-0 z-10 inline-flex h-10 w-10 items-center justify-center rounded border border-line bg-base text-ink md:-top-4 md:-right-4"
+          className="absolute -top-2 right-0 z-10 inline-flex h-10 w-10 items-center justify-center rounded border border-rule-ink bg-ink text-paper md:-top-4 md:-right-4"
         >
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -124,19 +124,19 @@ export default function Lightbox({ items }: { items: Entry[] }) {
           <img
             src={`/images/${entry.filename}`}
             alt={entry.alt}
-            className="max-h-[70vh] w-full rounded border border-line object-contain"
+            className="max-h-[70vh] w-full rounded border border-rule-ink object-contain"
           />
         </div>
 
         {/* Caption + spec sheet */}
         <div className="flex w-full flex-col gap-4 md:w-72 md:shrink-0">
-          <p className="type-data text-ink">{entry.caption}</p>
+          <p className="type-data text-paper">{entry.caption}</p>
           {specs.length > 0 && (
-            <div className="rounded border border-line bg-raised">
-              <dl className="divide-y divide-line">
+            <div className="rounded border border-rule bg-paper-2">
+              <dl className="divide-y divide-rule">
                 {specs.map(([label, value]) => (
                   <div key={label} className="flex items-baseline justify-between gap-4 px-4 py-3">
-                    <dt className="type-data text-ink-dim">{label}</dt>
+                    <dt className="type-data text-ink-soft">{label}</dt>
                     <dd className="type-data text-right text-ink">{value}</dd>
                   </div>
                 ))}
@@ -150,7 +150,7 @@ export default function Lightbox({ items }: { items: Entry[] }) {
               type="button"
               onClick={prev}
               aria-label="Previous image"
-              className="inline-flex h-10 flex-1 items-center justify-center rounded border border-line text-ink transition-colors hover:border-live hover:text-live"
+              className="inline-flex h-10 flex-1 items-center justify-center rounded border border-rule-ink text-paper transition-colors hover:border-copper-lt hover:text-copper-lt"
             >
               ←
             </button>
@@ -158,7 +158,7 @@ export default function Lightbox({ items }: { items: Entry[] }) {
               type="button"
               onClick={next}
               aria-label="Next image"
-              className="inline-flex h-10 flex-1 items-center justify-center rounded border border-line text-ink transition-colors hover:border-live hover:text-live"
+              className="inline-flex h-10 flex-1 items-center justify-center rounded border border-rule-ink text-paper transition-colors hover:border-copper-lt hover:text-copper-lt"
             >
               →
             </button>

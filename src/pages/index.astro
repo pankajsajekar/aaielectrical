@@ -32,19 +32,19 @@ const jsonLd = {
   <Section class="relative overflow-hidden">
     <CircuitTrace />
     <div class="relative">
-      <span class="type-data text-live">{hero.eyebrow}</span>
+      <span class="type-data text-copper">{hero.eyebrow}</span>
       <h1 class="type-h1 mt-5 max-w-[16ch] text-ink">{hero.h1}</h1>
-      <p class="mt-6 max-w-prose type-body text-ink-dim">{hero.intro}</p>
+      <p class="mt-6 max-w-prose type-body text-ink-soft">{hero.intro}</p>
       <div class="mt-8 flex flex-wrap gap-4">
         <Button href={hero.primaryCta.href} variant="primary">{hero.primaryCta.label}</Button>
         <Button href={hero.secondaryCta.href} variant="secondary">{hero.secondaryCta.label}</Button>
       </div>
-      <dl class="mt-12 grid grid-cols-2 gap-8 border-t border-line pt-8 md:grid-cols-4">
+      <dl class="mt-12 grid grid-cols-2 gap-8 border-t border-rule pt-8 md:grid-cols-4">
         {hero.stats.map((s) => (
           <div class="flex flex-col gap-1">
             <dt class="sr-only">{s.label}</dt>
             <dd class="font-mono text-2xl font-medium tracking-tight text-ink md:text-3xl">{s.value}</dd>
-            <span class="type-data text-ink-dim">{s.label}</span>
+            <span class="type-data text-ink-soft">{s.label}</span>
           </div>
         ))}
       </dl>
@@ -53,18 +53,18 @@ const jsonLd = {
 
   <!-- 2. SERVICE SPLIT — two columns divided by a vertical line, no cards. -->
   <Section aria-label="Services">
-    <div class="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
+    <div class="grid grid-cols-1 divide-y divide-rule md:grid-cols-2 md:divide-x md:divide-y-0">
       {serviceSplit.map((col, i) => (
         <div class:list={['flex flex-col gap-5 py-8 md:py-2', i === 0 ? 'md:pr-10' : 'md:pl-10']} data-reveal>
-          <span class="type-data text-ink-dim">{col.index}</span>
+          <span class="type-data text-ink-soft">{col.index}</span>
           <h3 class="type-h3 text-ink">{col.title}</h3>
-          <p class="type-body text-ink-dim">{col.description}</p>
-          <ul class="divide-y divide-line border-y border-line">
+          <p class="type-body text-ink-soft">{col.description}</p>
+          <ul class="divide-y divide-rule border-y border-rule">
             {col.items.map((item) => (
-              <li class="type-body py-3 text-sm text-ink-dim">{item}</li>
+              <li class="type-body py-3 text-sm text-ink-soft">{item}</li>
             ))}
           </ul>
-          <a href={col.link.href} class="type-data mt-1 inline-flex w-fit items-center gap-2 text-live transition-colors hover:text-ink">
+          <a href={col.link.href} class="type-data mt-1 inline-flex w-fit items-center gap-2 text-copper transition-colors hover:text-ink">
             {col.link.label} →
           </a>
         </div>
@@ -84,15 +84,15 @@ const jsonLd = {
   <!-- 4. CREDENTIALS BAND — the differentiator. `earth` ticks = verified. -->
   <Section raised aria-label="Credentials">
     <SectionHeading eyebrow={credentials.eyebrow} title={credentials.title} class="mb-10" />
-    <ul class="grid grid-cols-1 gap-px bg-line md:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-px bg-rule md:grid-cols-3">
       {credentials.items.map((item) => (
-        <li class="flex flex-col gap-3 bg-raised p-6" data-reveal>
+        <li class="flex flex-col gap-3 bg-paper-2 p-6" data-reveal>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" class="text-earth" aria-hidden="true">
             <circle cx="11" cy="11" r="10" stroke="currentColor" stroke-width="1.3" />
             <path d="M6.5 11.5l3 3 6-6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <h3 class="type-h3 text-ink">{item.title}</h3>
-          <span class="type-data text-ink-dim">{item.detail}</span>
+          <span class="type-data text-ink-soft">{item.detail}</span>
         </li>
       ))}
     </ul>
@@ -103,9 +103,9 @@ const jsonLd = {
     <SectionHeading eyebrow={testimonials.eyebrow} title={testimonials.title} class="mb-10" />
     <ul class="grid grid-cols-1 gap-6 md:grid-cols-3">
       {testimonials.items.map((t) => (
-        <li class="flex flex-col justify-between gap-6 rounded border border-line bg-raised p-6" data-reveal>
+        <li class="flex flex-col justify-between gap-6 rounded border border-rule bg-paper-2 p-6" data-reveal>
           <p class="type-body text-ink">“{t.quote}”</p>
-          <span class="type-data text-ink-dim">{t.attribution}</span>
+          <span class="type-data text-ink-soft">{t.attribution}</span>
         </li>
       ))}
     </ul>

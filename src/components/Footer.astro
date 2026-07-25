@@ -15,26 +15,26 @@ const serviceLinks = [
 ];
 ---
 
-<footer class="border-t border-line bg-base">
+<footer class="border-t border-rule-ink bg-ink">
   <div class="mx-auto max-w-content px-5 py-14 md:px-8 md:py-24">
     <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-4">
       <!-- Contact -->
       <div class="flex flex-col gap-3">
-        <span class="type-data text-ink-dim">Contact</span>
-        <a href={site.phoneHref} class="type-data text-ink transition-colors hover:text-live">
+        <span class="type-data text-paper">Contact</span>
+        <a href={site.phoneHref} class="type-data text-paper transition-colors hover:text-copper-lt">
           {site.phone}
         </a>
-        <a href={`mailto:${site.email}`} class="type-body text-sm text-ink-dim transition-colors hover:text-live">
+        <a href={`mailto:${site.email}`} class="type-body text-sm text-paper transition-colors hover:text-copper-lt">
           {site.email}
         </a>
-        <span class="type-body text-sm text-ink-dim">{site.hours}</span>
+        <span class="type-body text-sm text-paper">{site.hours}</span>
       </div>
 
       <!-- Services -->
       <nav class="flex flex-col gap-3" aria-label="Footer services">
-        <span class="type-data text-ink-dim">Services</span>
+        <span class="type-data text-paper">Services</span>
         {serviceLinks.map((item) => (
-          <a href={item.href} class="type-body text-sm text-ink-dim transition-colors hover:text-live">
+          <a href={item.href} class="type-body text-sm text-paper transition-colors hover:text-copper-lt">
             {item.label}
           </a>
         ))}
@@ -42,27 +42,27 @@ const serviceLinks = [
 
       <!-- Areas -->
       <div class="flex flex-col gap-3">
-        <span class="type-data text-ink-dim">Service areas</span>
+        <span class="type-data text-paper">Service areas</span>
         <ul class="flex flex-col gap-2">
           {site.areas.map((area) => (
-            <li class="type-body text-sm text-ink-dim">{area}</li>
+            <li class="type-body text-sm text-paper">{area}</li>
           ))}
         </ul>
       </div>
 
       <!-- Licence -->
       <div class="flex flex-col gap-3">
-        <span class="type-data text-ink-dim">Licence</span>
-        <span class="type-body text-sm text-ink-dim">{site.licence}</span>
+        <span class="type-data text-paper">Licence</span>
+        <span class="type-body text-sm text-paper">{site.licence}</span>
         <span class="type-data text-earth">Lic. No. {site.licenceNo}</span>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-      <span class="type-data text-ink-dim">
+    <div class="mt-12 flex flex-col gap-2 border-t border-rule-ink pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <span class="type-data text-paper">
         © {year} {site.name}
       </span>
-      <span class="type-data text-ink-dim">{site.base}</span>
+      <span class="type-data text-paper">{site.base}</span>
     </div>
   </div>
 </footer>

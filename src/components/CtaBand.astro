@@ -15,10 +15,10 @@ interface Props {
 const { line, subline, button } = Astro.props;
 ---
 
-<section class="bg-raised">
+<section class="bg-paper-2">
   <div class="mx-auto flex max-w-content flex-col items-start gap-6 px-5 py-14 md:px-8 md:py-24">
     <p class="type-h2 max-w-prose text-ink" data-reveal>{line}</p>
-    <span class="type-data text-ink-dim" data-reveal>{subline}</span>
+    <span class="type-data text-ink-soft" data-reveal>{subline}</span>
     <Button href={button.href} variant="primary" data-reveal>{button.label}</Button>
   </div>
 </section>

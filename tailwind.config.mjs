@@ -18,19 +18,22 @@ export default {
       full: '4px',
     },
     extend: {
-      // Palette derived from IS 732 wiring conventions. Each colour keeps its
-      // real electrical meaning — do not add colours here without design sign-off.
+      // Light "paper" palette. Usage constraints (enforce in review):
+      //  - copper only on light surfaces; copper-lt only on ink surfaces.
+      //  - text on a copper fill is `paper`; text on copper-lt is `ink`.
+      //  - one copper primary button per viewport; other buttons are `rule`-
+      //    bordered with `ink` text. No gradients, no box shadows.
       colors: {
-        base: '#0A0A0B', // page background
-        raised: '#141416', // cards, form fields, table rows
-        line: '#26262A', // all hairline borders and dividers
-        ink: '#F5F5F0', // headings, primary text
-        'ink-dim': '#8A8A85', // body copy, captions, labels
-        live: '#FFB800', // phase/live conductor — primary CTA, active, links
-        'live-dim': '#3D2C00', // accent backgrounds, badge fills
-        'live-ink': '#412402', // text on `live` fills (design system, explicit)
-        earth: '#4CAF50', // earth conductor — success / certified markers
-        'neutral-wire': '#5A5A60', // neutral conductor — disabled / inactive
+        paper: '#F7F5F0', // default section surface
+        'paper-2': '#EDEAE3', // alternating section surface
+        ink: '#16181C', // dark bands, footer, mobile bar, headings
+        'ink-soft': '#57544D', // body copy, captions
+        copper: '#A8562B', // primary CTA, links, mono eyebrows — light surfaces only
+        'copper-lt': '#C97B45', // buttons and links on ink surfaces only
+        rule: '#D8D4CA', // hairline borders on light surfaces
+        'rule-ink': '#2E3238', // hairline borders inside ink bands
+        earth: '#2F7D4F', // verified / licensed / form success only
+        field: '#FFFFFF', // form input backgrounds only
       },
       fontFamily: {
         display: ['Sora', 'system-ui', 'sans-serif'],

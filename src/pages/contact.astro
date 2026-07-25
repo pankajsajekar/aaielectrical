@@ -18,13 +18,13 @@ const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(s
   )}
 
   <Section aria-label="Contact intro">
-    <span class="type-data text-live">{eyebrow}</span>
+    <span class="type-data text-copper">{eyebrow}</span>
     <h1 class="type-h1 mt-5 text-ink">{h1}</h1>
-    <p class="mt-6 max-w-prose type-body text-ink-dim">{intro}</p>
+    <p class="mt-6 max-w-prose type-body text-ink-soft">{intro}</p>
   </Section>
 
   <Section aria-label="Contact form and details" divider={false}>
-    <div class="grid grid-cols-1 gap-12 md:grid-cols-[1fr_20rem] md:gap-0 md:divide-x md:divide-line">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-[1fr_20rem] md:gap-0 md:divide-x md:divide-rule">
       <!-- Form -->
       <div class="md:pr-12">
         <ContactForm client:visible sitekey={sitekey} whatsappHref={whatsappHref} />
@@ -33,26 +33,26 @@ const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(s
       <!-- Direct details, all mono -->
       <aside class="flex flex-col gap-8 md:pl-12">
         <div class="flex flex-col gap-3">
-          <span class="type-data text-ink-dim">{sidebar.heading}</span>
-          <a href={site.phoneHref} class="type-data text-ink transition-colors hover:text-live">{site.phone}</a>
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="type-data text-ink transition-colors hover:text-live">WHATSAPP</a>
-          <a href={`mailto:${site.email}`} class="type-body text-sm text-ink-dim transition-colors hover:text-live">{site.email}</a>
+          <span class="type-data text-ink-soft">{sidebar.heading}</span>
+          <a href={site.phoneHref} class="type-data text-ink transition-colors hover:text-copper">{site.phone}</a>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="type-data text-ink transition-colors hover:text-copper">WHATSAPP</a>
+          <a href={`mailto:${site.email}`} class="type-body text-sm text-ink-soft transition-colors hover:text-copper">{site.email}</a>
         </div>
         <div class="flex flex-col gap-2">
-          <span class="type-data text-ink-dim">{sidebar.hoursLabel}</span>
-          <span class="type-body text-sm text-ink-dim">{site.hours}</span>
+          <span class="type-data text-ink-soft">{sidebar.hoursLabel}</span>
+          <span class="type-body text-sm text-ink-soft">{site.hours}</span>
         </div>
         <div class="flex flex-col gap-3">
-          <span class="type-data text-ink-dim">{sidebar.areasLabel}</span>
+          <span class="type-data text-ink-soft">{sidebar.areasLabel}</span>
           <ul class="flex flex-wrap gap-2">
             {site.areas.map((area) => (
-              <li class="type-data rounded border border-line px-3 py-1.5 text-ink-dim">{area}</li>
+              <li class="type-data rounded border border-rule px-3 py-1.5 text-ink-soft">{area}</li>
             ))}
           </ul>
         </div>
         <div class="flex flex-col gap-2">
-          <span class="type-data text-ink-dim">{sidebar.licenceLabel}</span>
-          <span class="type-body text-sm text-ink-dim">{site.licence}</span>
+          <span class="type-data text-ink-soft">{sidebar.licenceLabel}</span>
+          <span class="type-body text-sm text-ink-soft">{site.licence}</span>
           <span class="type-data text-earth">Lic. No. {site.licenceNo}</span>
         </div>
       </aside>

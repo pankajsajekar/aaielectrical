@@ -11,23 +11,23 @@ const { meta, eyebrow, h1, timeline, portrait, body, certifications, areasHeadin
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/about">
   <!-- Intro -->
   <Section aria-label="About">
-    <span class="type-data text-live">{eyebrow}</span>
+    <span class="type-data text-copper">{eyebrow}</span>
     <h1 class="type-h1 mt-5 max-w-[18ch] text-ink">{h1}</h1>
   </Section>
 
   <!-- Split: timeline (left/top) + portrait & prose (right) -->
   <Section aria-label="Background" divider={true}>
-    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-0 md:divide-x md:divide-rule">
       <!-- Timeline — the design feature: qualifications first. -->
       <div class="md:pr-12">
-        <h2 class="type-data mb-8 text-ink-dim">TIMELINE</h2>
-        <ol class="relative border-l border-line">
+        <h2 class="type-data mb-8 text-ink-soft">TIMELINE</h2>
+        <ol class="relative border-l border-rule">
           {timeline.map((entry) => (
             <li class="relative mb-8 pl-6 last:mb-0" data-reveal>
-              <span class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-live" aria-hidden="true"></span>
-              <span class="type-data text-live">{entry.year}</span>
+              <span class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-copper" aria-hidden="true"></span>
+              <span class="type-data text-copper">{entry.year}</span>
               <h3 class="type-h3 mt-1 text-ink">{entry.title}</h3>
-              <span class="type-body text-sm text-ink-dim">{entry.institution}</span>
+              <span class="type-body text-sm text-ink-soft">{entry.institution}</span>
             </li>
           ))}
         </ol>
@@ -40,13 +40,13 @@ const { meta, eyebrow, h1, timeline, portrait, body, certifications, areasHeadin
           alt={portrait.alt}
           width="800"
           height="1000"
-          class="w-full rounded border border-line object-cover"
+          class="w-full rounded border border-rule object-cover"
           loading="lazy"
           decoding="async"
         />
         <div class="prose-measure flex flex-col gap-4">
           {body.map((p) => (
-            <p class="type-body text-ink-dim">{p}</p>
+            <p class="type-body text-ink-soft">{p}</p>
           ))}
         </div>
         <SpecList title={certifications.title} items={certifications.items} />
@@ -56,10 +56,10 @@ const { meta, eyebrow, h1, timeline, portrait, body, certifications, areasHeadin
 
   <!-- Service areas as mono pills -->
   <Section aria-label="Service areas">
-    <h2 class="type-data mb-6 text-ink-dim">{areasHeading}</h2>
+    <h2 class="type-data mb-6 text-ink-soft">{areasHeading}</h2>
     <ul class="flex flex-wrap gap-3">
       {site.areas.map((area) => (
-        <li class="type-data rounded border border-line px-4 py-2 text-ink-dim">{area}</li>
+        <li class="type-data rounded border border-rule px-4 py-2 text-ink-soft">{area}</li>
       ))}
     </ul>
   </Section>

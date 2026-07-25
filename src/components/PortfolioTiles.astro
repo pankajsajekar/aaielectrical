@@ -53,8 +53,8 @@ const filters = [
           class:list={[
             'type-data rounded border px-4 py-2 transition-colors duration-150',
             i === 0
-              ? 'border-live bg-live-dim text-live'
-              : 'border-line text-ink-dim hover:border-live hover:text-live',
+              ? 'border-copper bg-paper-2 text-copper'
+              : 'border-rule text-ink-soft hover:border-copper hover:text-copper',
           ]}
           aria-pressed={i === 0 ? 'true' : 'false'}
         >
@@ -64,7 +64,7 @@ const filters = [
     </div>
   )}
 
-  <ul class="grid grid-cols-2 gap-px bg-line md:grid-cols-3 lg:grid-cols-4">
+  <ul class="grid grid-cols-2 gap-px bg-rule md:grid-cols-3 lg:grid-cols-4">
     {tiles.map((entry, index) => {
       const Tag = interactive ? 'button' : 'a';
       // Union of button/anchor attributes; spread is cast to `any` at the call
@@ -79,7 +79,7 @@ const filters = [
           }
         : { href: '/portfolio', 'aria-label': `${entry.caption} — view portfolio` };
       return (
-        <li class="bg-base" data-category={entry.category}>
+        <li class="bg-paper" data-category={entry.category}>
           <Tag
             class="group relative block aspect-[4/3] w-full overflow-hidden transition-transform duration-200 hover:scale-[1.02]"
             {...(tagProps as any)}
@@ -93,8 +93,8 @@ const filters = [
               decoding="async"
               class="h-full w-full object-cover"
             />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-base/85 px-3 py-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-              <span class="type-data text-ink">{entry.caption}</span>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-ink/85 px-3 py-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span class="type-data text-paper">{entry.caption}</span>
             </div>
           </Tag>
         </li>
@@ -116,11 +116,11 @@ const filters = [
         pills.forEach((p) => {
           const active = p === pill;
           p.setAttribute('aria-pressed', String(active));
-          p.classList.toggle('border-live', active);
-          p.classList.toggle('bg-live-dim', active);
-          p.classList.toggle('text-live', active);
-          p.classList.toggle('border-line', !active);
-          p.classList.toggle('text-ink-dim', !active);
+          p.classList.toggle('border-copper', active);
+          p.classList.toggle('bg-paper-2', active);
+          p.classList.toggle('text-copper', active);
+          p.classList.toggle('border-rule', !active);
+          p.classList.toggle('text-ink-soft', !active);
         });
 
         tiles.forEach((tile) => {

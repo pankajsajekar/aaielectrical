@@ -18,7 +18,7 @@ const { labels, options, services, submit, submitting, success, error: errorCopy
 
 // Shared field shell — label above a `raised` input with a hairline border.
 const fieldClass =
-  'w-full rounded border border-line bg-raised px-3 py-2.5 type-body text-[15px] text-ink placeholder:text-neutral-wire';
+  'w-full rounded border border-rule bg-field px-3 py-2.5 type-body text-[15px] text-ink placeholder:text-ink-soft';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -72,7 +72,7 @@ export default function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col gap-4 rounded border border-earth bg-raised p-6" role="status">
+      <div className="flex flex-col gap-4 rounded border border-earth bg-paper-2 p-6" role="status">
         <div className="flex items-center gap-2 text-earth">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="1.3" />
@@ -80,12 +80,12 @@ export default function ContactForm({
           </svg>
           <h2 className="type-h3 text-ink">{success.heading}</h2>
         </div>
-        <p className="type-body text-ink-dim">{success.body}</p>
+        <p className="type-body text-ink-soft">{success.body}</p>
         <a
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center justify-center gap-2 rounded bg-live px-5 py-3 type-body text-[15px] font-medium text-live-ink transition-colors duration-150 hover:bg-live/90"
+          className="inline-flex w-fit items-center justify-center gap-2 rounded bg-copper px-5 py-3 type-body text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-copper/90"
         >
           {success.button}
         </a>
@@ -100,7 +100,7 @@ export default function ContactForm({
       {/* Service toggle */}
       <fieldset className="flex flex-col gap-2">
         <legend className="type-body text-sm font-medium text-ink">{labels.service}</legend>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-rule bg-rule">
           {services.map((s) => (
             <button
               key={s.value}
@@ -109,7 +109,7 @@ export default function ContactForm({
               aria-pressed={service === s.value}
               className={
                 'type-data px-4 py-3 transition-colors duration-150 ' +
-                (service === s.value ? 'bg-live-dim text-live' : 'bg-raised text-ink-dim hover:text-live')
+                (service === s.value ? 'bg-field text-copper' : 'bg-paper-2 text-ink-soft hover:text-copper')
               }
             >
               {s.label}
@@ -184,8 +184,8 @@ export default function ContactForm({
             <legend className="type-body text-sm font-medium text-ink">{labels.scope}</legend>
             <div className="grid grid-cols-2 gap-3">
               {options.scope.map((o) => (
-                <label key={o} className="flex items-center gap-2 type-body text-sm text-ink-dim">
-                  <input type="checkbox" name="scope" value={o} className="h-4 w-4 rounded border-line bg-raised accent-live" />
+                <label key={o} className="flex items-center gap-2 type-body text-sm text-ink-soft">
+                  <input type="checkbox" name="scope" value={o} className="h-4 w-4 rounded border-rule bg-field accent-copper" />
                   {o}
                 </label>
               ))}
@@ -214,7 +214,7 @@ export default function ContactForm({
       )}
 
       {status === 'error' && (
-        <p className="rounded border border-line bg-raised px-4 py-3 type-body text-sm text-ink" role="alert">
+        <p className="rounded border border-rule bg-paper-2 px-4 py-3 type-body text-sm text-ink" role="alert">
           {errorCopy}
         </p>
       )}
@@ -222,7 +222,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={busy}
-        className="inline-flex w-fit items-center justify-center rounded bg-live px-5 py-3 type-body text-[15px] font-medium text-live-ink transition-colors duration-150 hover:bg-live/90 disabled:cursor-not-allowed disabled:bg-neutral-wire disabled:text-ink"
+        className="inline-flex w-fit items-center justify-center rounded bg-copper px-5 py-3 type-body text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-copper/90 disabled:cursor-not-allowed disabled:bg-rule disabled:text-ink-soft"
       >
         {busy ? submitting : submit}
       </button>

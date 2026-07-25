@@ -21,7 +21,7 @@ const { eyebrow, title, as: Tag = 'h2', id, class: className = '' } = Astro.prop
 
 <div class:list={['flex flex-col gap-3', className]} id={id}>
   {eyebrow && (
-    <span class="type-data text-ink-dim" data-reveal>{eyebrow}</span>
+    <span class="type-data text-copper" data-reveal>{eyebrow}</span>
   )}
   <Tag
     class:list={[Tag === 'h2' ? 'type-h2' : 'type-h3', 'text-ink']}
@@ -30,7 +30,7 @@ const { eyebrow, title, as: Tag = 'h2', id, class: className = '' } = Astro.prop
     {title}
   </Tag>
   <span
-    class="heading-underline mt-1 block h-px w-16 bg-line"
+    class="heading-underline mt-1 block h-px w-16 bg-rule"
     data-reveal
     aria-hidden="true"
   ></span>

@@ -17,7 +17,7 @@ const boxH = 60;
 const boxY = 70;
 ---
 
-<div class="overflow-x-auto rounded border border-line bg-raised p-6">
+<div class="overflow-x-auto rounded border border-rule bg-paper-2 p-6">
   <svg
     viewBox="0 0 692 200"
     class="mx-auto block w-full min-w-[560px] max-w-3xl"
@@ -26,7 +26,7 @@ const boxY = 70;
   >
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M0 0L10 5L0 10z" class="fill-live" />
+        <path d="M0 0L10 5L0 10z" class="fill-copper" />
       </marker>
     </defs>
 
@@ -37,7 +37,7 @@ const boxY = 70;
         y1={boxY + boxH / 2}
         x2={n.x + 182}
         y2={boxY + boxH / 2}
-        class="stroke-live"
+        class="stroke-copper"
         stroke-width="1.5"
         marker-end="url(#arrow)"
       />
@@ -46,7 +46,7 @@ const boxY = 70;
     <!-- Nodes -->
     {nodes.map((n) => (
       <g>
-        <rect x={n.x} y={boxY} width={boxW} height={boxH} rx="4" class="fill-base stroke-line" stroke-width="1" />
+        <rect x={n.x} y={boxY} width={boxW} height={boxH} rx="4" class="fill-paper stroke-rule" stroke-width="1" />
         <text
           x={n.x + boxW / 2}
           y={boxY + boxH / 2 + 4}

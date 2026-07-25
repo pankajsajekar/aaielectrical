@@ -11,10 +11,10 @@ const { meta, eyebrow, h1, intro, orderCaption, blocks, cta } = electrical;
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/electrical">
   <!-- Hero -->
   <Section aria-label="Electrical contracting">
-    <span class="type-data text-live">{eyebrow}</span>
+    <span class="type-data text-copper">{eyebrow}</span>
     <h1 class="type-h1 mt-5 max-w-[16ch] text-ink">{h1}</h1>
-    <p class="mt-6 max-w-prose type-body text-ink-dim">{intro}</p>
-    <p class="mt-8 type-data text-ink-dim">{orderCaption}</p>
+    <p class="mt-6 max-w-prose type-body text-ink-soft">{intro}</p>
+    <p class="mt-8 type-data text-ink-soft">{orderCaption}</p>
   </Section>
 
   <!-- Four blocks, image side alternating row by row -->
@@ -27,15 +27,15 @@ const { meta, eyebrow, h1, intro, orderCaption, blocks, cta } = electrical;
             alt={block.image.alt}
             width="800"
             height="600"
-            class="aspect-[4/3] w-full rounded border border-line object-cover"
+            class="aspect-[4/3] w-full rounded border border-rule object-cover"
             loading="lazy"
             decoding="async"
           />
         </div>
         <div class="flex flex-col gap-5" data-reveal>
-          <span class="type-data text-live">{block.index}</span>
+          <span class="type-data text-copper">{block.index}</span>
           <h2 class="type-h2 text-ink">{block.title}</h2>
-          <p class="max-w-prose type-body text-ink-dim">{block.description}</p>
+          <p class="max-w-prose type-body text-ink-soft">{block.description}</p>
           <SpecList title={block.specs.title} items={block.specs.items} class="mt-2" />
         </div>
       </div>
