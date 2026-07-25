@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import PortfolioTiles from '../components/PortfolioTiles.astro';
+import Lightbox from '../components/Lightbox.tsx';
+import portfolio from '../content/portfolio.json';
+import page from '../content/portfolio-page.json';
+
+const { meta, eyebrow, h1, intro } = page;
+---
+
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/portfolio">
+  <Section aria-label="Portfolio intro">
+    <span class="type-data text-live">{eyebrow}</span>
+    <h1 class="type-h1 mt-5 text-ink">{h1}</h1>
+    <p class="mt-6 max-w-prose type-body text-ink-dim">{intro}</p>
+  </Section>
+
+  <Section aria-label="Projects">
+    <PortfolioTiles items={portfolio} interactive={true} />
+  </Section>
+
+  <!-- Lightbox island: renders nothing until a tile is clicked. -->
+  <Lightbox items={portfolio} client:visible />
+</BaseLayout>

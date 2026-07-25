@@ -20,7 +20,8 @@ type Entry = {
   category: string;
   caption: string;
   alt: string;
-  specs?: Record<string, string>;
+  // Loose value type: imported JSON widens per-key values to `string | undefined`.
+  specs?: Record<string, string | undefined>;
 };
 
 interface Props {
@@ -66,6 +67,9 @@ const filters = [
   <ul class="grid grid-cols-2 gap-px bg-line md:grid-cols-3 lg:grid-cols-4">
     {tiles.map((entry, index) => {
       const Tag = interactive ? 'button' : 'a';
+      // Union of button/anchor attributes; spread is cast to `any` at the call
+      // site so the dynamic <Tag> type-checks (no angle-bracket cast here — it
+      // would be misparsed as JSX inside this template expression).
       const tagProps = interactive
         ? {
             type: 'button',
@@ -78,7 +82,7 @@ const filters = [
         <li class="bg-base" data-category={entry.category}>
           <Tag
             class="group relative block aspect-[4/3] w-full overflow-hidden transition-transform duration-200 hover:scale-[1.02]"
-            {...tagProps}
+            {...(tagProps as any)}
           >
             <img
               src={`/images/${entry.filename}`}

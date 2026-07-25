@@ -13,8 +13,9 @@ type Pair = { label: string; value: string };
 interface Props {
   /** Optional header row, e.g. "CONCEALED WIRING". */
   title?: string;
-  /** Key/value data. Object preserves insertion order; array is explicit. */
-  items: Record<string, string> | Pair[];
+  /** Key/value data. Object preserves insertion order; array is explicit.
+   *  Values are typed loosely because imported JSON widens to `string | undefined`. */
+  items: Record<string, string | undefined> | Pair[];
   class?: string;
 }
 
@@ -22,7 +23,7 @@ const { title, items, class: className = '' } = Astro.props;
 
 const rows: Pair[] = Array.isArray(items)
   ? items
-  : Object.entries(items).map(([label, value]) => ({ label, value }));
+  : Object.entries(items).map(([label, value]) => ({ label, value: value ?? '' }));
 ---
 
 <div class:list={['rounded border border-line bg-raised', className]}>

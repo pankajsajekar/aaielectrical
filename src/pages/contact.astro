@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.tsx';
+import contact from '../content/contact.json';
+import site from '../content/site.json';
+
+const { meta, eyebrow, h1, intro, sidebar } = contact;
+
+// Public site key is safe to expose; the secret lives only in the Pages Function.
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+---
+
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/contact">
+  {sitekey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )}
+
+  <Section aria-label="Contact intro">
+    <span class="type-data text-live">{eyebrow}</span>
+    <h1 class="type-h1 mt-5 text-ink">{h1}</h1>
+    <p class="mt-6 max-w-prose type-body text-ink-dim">{intro}</p>
+  </Section>
+
+  <Section aria-label="Contact form and details" divider={false}>
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-[1fr_20rem] md:gap-0 md:divide-x md:divide-line">
+      <!-- Form -->
+      <div class="md:pr-12">
+        <ContactForm client:visible sitekey={sitekey} whatsappHref={whatsappHref} />
+      </div>
+
+      <!-- Direct details, all mono -->
+      <aside class="flex flex-col gap-8 md:pl-12">
+        <div class="flex flex-col gap-3">
+          <span class="type-data text-ink-dim">{sidebar.heading}</span>
+          <a href={site.phoneHref} class="type-data text-ink transition-colors hover:text-live">{site.phone}</a>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="type-data text-ink transition-colors hover:text-live">WHATSAPP</a>
+          <a href={`mailto:${site.email}`} class="type-body text-sm text-ink-dim transition-colors hover:text-live">{site.email}</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="type-data text-ink-dim">{sidebar.hoursLabel}</span>
+          <span class="type-body text-sm text-ink-dim">{site.hours}</span>
+        </div>
+        <div class="flex flex-col gap-3">
+          <span class="type-data text-ink-dim">{sidebar.areasLabel}</span>
+          <ul class="flex flex-wrap gap-2">
+            {site.areas.map((area) => (
+              <li class="type-data rounded border border-line px-3 py-1.5 text-ink-dim">{area}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="type-data text-ink-dim">{sidebar.licenceLabel}</span>
+          <span class="type-body text-sm text-ink-dim">{site.licence}</span>
+          <span class="type-data text-earth">Lic. No. {site.licenceNo}</span>
+        </div>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>
