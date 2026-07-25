@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SpecList from '../components/SpecList.astro';
+import about from '../content/about.json';
+import site from '../content/site.json';
+
+const { meta, eyebrow, h1, timeline, portrait, body, certifications, areasHeading } = about;
+---
+
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/about">
+  <!-- Intro -->
+  <Section aria-label="About">
+    <span class="type-data text-live">{eyebrow}</span>
+    <h1 class="type-h1 mt-5 max-w-[18ch] text-ink">{h1}</h1>
+  </Section>
+
+  <!-- Split: timeline (left/top) + portrait & prose (right) -->
+  <Section aria-label="Background" divider={true}>
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
+      <!-- Timeline — the design feature: qualifications first. -->
+      <div class="md:pr-12">
+        <h2 class="type-data mb-8 text-ink-dim">TIMELINE</h2>
+        <ol class="relative border-l border-line">
+          {timeline.map((entry) => (
+            <li class="relative mb-8 pl-6 last:mb-0" data-reveal>
+              <span class="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-live" aria-hidden="true"></span>
+              <span class="type-data text-live">{entry.year}</span>
+              <h3 class="type-h3 mt-1 text-ink">{entry.title}</h3>
+              <span class="type-body text-sm text-ink-dim">{entry.institution}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Portrait + prose + certifications -->
+      <div class="flex flex-col gap-8 md:pl-12">
+        <img
+          src={portrait.src}
+          alt={portrait.alt}
+          width="800"
+          height="1000"
+          class="w-full rounded border border-line object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="prose-measure flex flex-col gap-4">
+          {body.map((p) => (
+            <p class="type-body text-ink-dim">{p}</p>
+          ))}
+        </div>
+        <SpecList title={certifications.title} items={certifications.items} />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Service areas as mono pills -->
+  <Section aria-label="Service areas">
+    <h2 class="type-data mb-6 text-ink-dim">{areasHeading}</h2>
+    <ul class="flex flex-wrap gap-3">
+      {site.areas.map((area) => (
+        <li class="type-data rounded border border-line px-4 py-2 text-ink-dim">{area}</li>
+      ))}
+    </ul>
+  </Section>
+</BaseLayout>

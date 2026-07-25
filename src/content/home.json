@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "Licensed Electrical Contractor in Pune",
+    "description": "Licensed electrical contractor in Pune. Concealed wiring, DB panels, earthing, and custom smart-home automation. BE Electrical, CDAC IoT. Free site visit."
+  },
+  "hero": {
+    "eyebrow": "LICENSED CONTRACTOR · PUNE",
+    "h1": "Electrical work, engineered properly.",
+    "intro": "Concealed wiring, distribution boards, and custom smart-home automation for flats and villas across Pune. Designed and installed by a qualified electrical engineer, not subcontracted out.",
+    "primaryCta": { "label": "Get a free quote", "href": "/contact" },
+    "secondaryCta": { "label": "View our work", "href": "/portfolio" },
+    "stats": [
+      { "value": "120+", "label": "Flats wired" },
+      { "value": "8 yrs", "label": "Experience" },
+      { "value": "24 hr", "label": "Quote turnaround" },
+      { "value": "ISI", "label": "Rated materials only" }
+    ]
+  },
+  "serviceSplit": [
+    {
+      "index": "01 / CONTRACTING",
+      "title": "Electrical wiring",
+      "description": "Full residential wiring from layout to final testing.",
+      "items": [
+        "Residential wiring, 1RK to 4BHK",
+        "Concealed piping and circuit layouts",
+        "DB dressing and MCB / RCCB installation",
+        "Earthing and stabiliser wiring"
+      ],
+      "link": { "label": "Electrical contracting", "href": "/electrical" }
+    },
+    {
+      "index": "02 / AUTOMATION",
+      "title": "Smart home systems",
+      "description": "Custom-built controllers, not off-the-shelf kits.",
+      "items": [
+        "Custom smart controllers",
+        "RGB and LED scene lighting",
+        "Motion and ambient sensor integration",
+        "Modbus, RS485, Wi-Fi, WebSockets"
+      ],
+      "link": { "label": "Smart automation", "href": "/automation" }
+    }
+  ],
+  "portfolioStrip": {
+    "eyebrow": "SELECTED WORK",
+    "title": "Recent projects",
+    "cta": { "label": "View full portfolio", "href": "/portfolio" }
+  },
+  "credentials": {
+    "eyebrow": "CREDENTIALS",
+    "title": "Qualified, licensed, and accountable.",
+    "items": [
+      { "title": "BE Electrical Engineering", "detail": "[University], 20XX" },
+      { "title": "PG Diploma, IoT and Embedded Systems", "detail": "CDAC, 20XX" },
+      { "title": "Licensed Electrical Contractor", "detail": "Govt. of Maharashtra, Lic. No. MH/EC/XXXXXX" }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "WHAT CLIENTS SAY",
+    "title": "In their words",
+    "items": [
+      {
+        "quote": "The wiring was finished on schedule and the DB panel is the cleanest I've seen in any flat in this building.",
+        "attribution": "R. Deshmukh · 2BHK, Wakad"
+      },
+      {
+        "quote": "He drew up the circuit layout before starting, walked us through it, and stuck to it. No surprises, no extra charges at the end.",
+        "attribution": "S. Kulkarni · 3BHK, Baner"
+      },
+      {
+        "quote": "We wanted app-controlled lighting in the living room. He built the controller himself and it has run without a fault for over a year.",
+        "attribution": "A. Shaikh · Villa, Kharadi"
+      }
+    ]
+  },
+  "cta": {
+    "line": "Planning a new flat or a renovation?",
+    "subline": "FREE SITE VISIT · QUOTE WITHIN 24 HOURS",
+    "button": { "label": "Request a quote", "href": "/contact" }
+  }
+}

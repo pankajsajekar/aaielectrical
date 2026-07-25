@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Electrical Wiring Contractor in Pune",
+    "description": "Residential and commercial electrical wiring in Pune — concealed piping, DB dressing, MCB and RCCB protection, and earthing."
+  },
+  "eyebrow": "CONTRACTING · PUNE",
+  "h1": "Electrical contracting.",
+  "intro": "Complete residential and commercial electrical work, in the order it happens on site.",
+  "orderCaption": "IN THE ORDER WORK HAPPENS ON SITE",
+  "blocks": [
+    {
+      "index": "01",
+      "title": "Residential wiring",
+      "description": "Full wiring for flats from 1RK to 4BHK, and for villas and commercial units. Circuit loads calculated to the connected load, not estimated.",
+      "image": { "src": "/images/wiring-01.jpg", "alt": "Concealed copper wiring routed through wall conduit in a residential flat during first fix." },
+      "specs": {
+        "title": "INCLUDED",
+        "items": {
+          "CONFIGS": "1RK – 4BHK+",
+          "MATERIAL": "COPPER, ISI-RATED",
+          "LOAD CALC": "INCLUDED",
+          "SCHEDULE": "DOCUMENTED AT HANDOVER"
+        }
+      }
+    },
+    {
+      "index": "02",
+      "title": "Concealed piping and layouts",
+      "description": "Conduit routing planned against the furniture layout so switches and points land where they're actually needed.",
+      "image": { "src": "/images/wiring-03.jpg", "alt": "PVC conduit runs fixed along a wall, planned against the furniture layout before chasing." },
+      "specs": {
+        "title": "INCLUDED",
+        "items": {
+          "CONDUIT": "PVC, ISI-RATED",
+          "DRAWING": "BEFORE WORK STARTS",
+          "POINTS": "CONFIRMED ON SITE",
+          "FINISH": "CHASING INCLUDED"
+        }
+      }
+    },
+    {
+      "index": "03",
+      "title": "DB dressing and protection",
+      "description": "Distribution boards laid out, labelled, and protected properly. MCBs sized per circuit, RCCB on every wet area.",
+      "image": { "src": "/images/db-panel-01.jpg", "alt": "A neatly dressed distribution board with combed cabling, labelled circuits, and double-pole MCBs." },
+      "specs": {
+        "title": "INCLUDED",
+        "items": {
+          "BOARDS": "4 TO 24-WAY",
+          "MCB": "SIZED PER CIRCUIT",
+          "RCCB": "KITCHEN & BATH",
+          "SCHEDULE": "LABELLED IN DOOR"
+        }
+      }
+    },
+    {
+      "index": "04",
+      "title": "Earthing and stabilisers",
+      "description": "Proper earthing is what makes everything above it safe. Chemical or plate earthing to spec, with a measured resistance reading at handover.",
+      "image": { "src": "/images/earthing-01.jpg", "alt": "A chemical earthing electrode installed in a pit with backfill compound before covering." },
+      "specs": {
+        "title": "INCLUDED",
+        "items": {
+          "EARTHING": "CHEMICAL / PLATE",
+          "RESISTANCE": "TESTED & RECORDED",
+          "BACKUP": "STABILISER / INVERTER",
+          "SURGE": "AVAILABLE"
+        }
+      }
+    }
+  ],
+  "cta": {
+    "line": "Wiring a new flat or rewiring an old one?",
+    "subline": "FREE SITE VISIT · QUOTE WITHIN 24 HOURS",
+    "button": { "label": "Request an electrical quote", "href": "/contact?service=electrical" }
+  }
+}

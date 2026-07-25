@@ -1,0 +1,129 @@
+---
+/**
+ * PortfolioTiles — the filterable image grid, driven entirely by
+ * src/content/portfolio.json (CLAUDE.md rule 4). Filtering is client-side
+ * vanilla JS (no reload); the pills toggle tile visibility.
+ *
+ * Two modes:
+ *   interactive=false (home strip) → each tile is an <a> to /portfolio.
+ *   interactive=true  (portfolio)  → each tile is a <button> that the Lightbox
+ *                                    React island opens by data-index.
+ *
+ * Images use plain <img> against /images/<filename> because photos are not yet
+ * supplied and live in public/images/ under their FINAL names (CLAUDE.md
+ * placeholder rules). Dimensions + aspect ratio are fixed so layout never
+ * shifts even while the files are missing. Swap to Astro <Image> once real
+ * photos are moved into src/assets/.
+ */
+type Entry = {
+  filename: string;
+  category: string;
+  caption: string;
+  alt: string;
+  specs?: Record<string, string>;
+};
+
+interface Props {
+  items: Entry[];
+  /** Cap the number of tiles (home strip shows 8). */
+  limit?: number;
+  /** true on the portfolio page → tiles open the lightbox. */
+  interactive?: boolean;
+  showFilters?: boolean;
+}
+
+const { items, limit, interactive = false, showFilters = true } = Astro.props;
+const tiles = typeof limit === 'number' ? items.slice(0, limit) : items;
+
+const filters = [
+  { value: 'all', label: 'All photos' },
+  { value: 'electrical', label: 'Electrical wiring' },
+  { value: 'automation', label: 'Smart automation' },
+];
+---
+
+<div data-portfolio>
+  {showFilters && (
+    <div class="mb-8 flex flex-wrap gap-3" role="group" aria-label="Filter projects">
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f.value}
+          class:list={[
+            'type-data rounded border px-4 py-2 transition-colors duration-150',
+            i === 0
+              ? 'border-live bg-live-dim text-live'
+              : 'border-line text-ink-dim hover:border-live hover:text-live',
+          ]}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+  )}
+
+  <ul class="grid grid-cols-2 gap-px bg-line md:grid-cols-3 lg:grid-cols-4">
+    {tiles.map((entry, index) => {
+      const Tag = interactive ? 'button' : 'a';
+      const tagProps = interactive
+        ? {
+            type: 'button',
+            'data-lightbox-trigger': true,
+            'data-index': index,
+            'aria-label': `Open: ${entry.caption}`,
+          }
+        : { href: '/portfolio', 'aria-label': `${entry.caption} — view portfolio` };
+      return (
+        <li class="bg-base" data-category={entry.category}>
+          <Tag
+            class="group relative block aspect-[4/3] w-full overflow-hidden transition-transform duration-200 hover:scale-[1.02]"
+            {...tagProps}
+          >
+            <img
+              src={`/images/${entry.filename}`}
+              alt={entry.alt}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-base/85 px-3 py-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span class="type-data text-ink">{entry.caption}</span>
+            </div>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<script>
+  // Client-side category filter — no reload. Scoped to each [data-portfolio].
+  document.querySelectorAll<HTMLElement>('[data-portfolio]').forEach((root) => {
+    const pills = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const tiles = root.querySelectorAll<HTMLElement>('[data-category]');
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const value = pill.dataset.filter;
+
+        pills.forEach((p) => {
+          const active = p === pill;
+          p.setAttribute('aria-pressed', String(active));
+          p.classList.toggle('border-live', active);
+          p.classList.toggle('bg-live-dim', active);
+          p.classList.toggle('text-live', active);
+          p.classList.toggle('border-line', !active);
+          p.classList.toggle('text-ink-dim', !active);
+        });
+
+        tiles.forEach((tile) => {
+          const show = value === 'all' || tile.dataset.category === value;
+          tile.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  });
+</script>

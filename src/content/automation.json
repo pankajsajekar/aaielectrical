@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Smart Home Automation in Pune",
+    "description": "Custom smart-home controllers, scene lighting, and sensor integration in Pune. Modbus, RS485, and Wi-Fi, with local fallback control."
+  },
+  "eyebrow": "AUTOMATION · PUNE",
+  "h1": "Smart systems, built not bought.",
+  "intro": "Custom controllers designed around the property, using the same protocols found in industrial control — not a shelf full of incompatible consumer hubs.",
+  "protocols": ["MODBUS", "RS485", "WI-FI", "WEBSOCKETS"],
+  "diagramCaption": "SIGNAL PATH · CONTROLLER TO APP",
+  "capabilities": [
+    {
+      "title": "Custom smart controllers",
+      "description": "Purpose-built control boards, specified to the property rather than adapted to it. Local control, so the lights still work when the internet doesn't.",
+      "specs": {
+        "title": "CONTROLLER",
+        "items": {
+          "TYPE": "PURPOSE-BUILT",
+          "CONTROL": "LOCAL-FIRST",
+          "BUS": "RS485 / MODBUS",
+          "LINK": "WI-FI"
+        }
+      }
+    },
+    {
+      "title": "Scene lighting",
+      "description": "RGB and tunable-white LED control, dimming, and scene triggers. Presets for evening, night, and away.",
+      "specs": {
+        "title": "LIGHTING",
+        "items": {
+          "LEDS": "RGB + TUNABLE WHITE",
+          "DIMMING": "YES",
+          "PRESETS": "EVENING / NIGHT / AWAY",
+          "TRIGGERS": "SCENE"
+        }
+      }
+    },
+    {
+      "title": "Sensor integration",
+      "description": "Motion, ambient light, temperature, and door sensors wired into the control logic rather than bolted on afterwards.",
+      "specs": {
+        "title": "SENSORS",
+        "items": {
+          "MOTION": "PIR",
+          "AMBIENT": "LIGHT LEVEL",
+          "ENV": "TEMPERATURE",
+          "ACCESS": "DOOR / WINDOW"
+        }
+      }
+    },
+    {
+      "title": "Control logic",
+      "description": "Sequencing, schedules, and conditional rules. Configured once, documented, and handed over.",
+      "specs": {
+        "title": "LOGIC",
+        "items": {
+          "RULES": "CONDITIONAL",
+          "SCHEDULES": "YES",
+          "CONFIG": "ONCE",
+          "HANDOVER": "DOCUMENTED"
+        }
+      }
+    }
+  ],
+  "note": "ALL AUTOMATION WORK INCLUDES LOCAL FALLBACK CONTROL",
+  "cta": {
+    "line": "Want lighting and sensors that actually talk to each other?",
+    "subline": "FREE SITE VISIT · QUOTE WITHIN 24 HOURS",
+    "button": { "label": "Request an automation quote", "href": "/contact?service=automation" }
+  }
+}

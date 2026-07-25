@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SpecList from '../components/SpecList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SystemDiagram from '../components/SystemDiagram.astro';
+import automation from '../content/automation.json';
+
+const { meta, eyebrow, h1, intro, protocols, diagramCaption, capabilities, note, cta } = automation;
+---
+
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/automation">
+  <!-- Hero -->
+  <Section aria-label="Smart automation">
+    <span class="type-data text-live">{eyebrow}</span>
+    <h1 class="type-h1 mt-5 max-w-[18ch] text-ink">{h1}</h1>
+    <p class="mt-6 max-w-prose type-body text-ink-dim">{intro}</p>
+
+    <!-- Protocol row — mono pills with hairline borders. -->
+    <ul class="mt-8 flex flex-wrap gap-3">
+      {protocols.map((p) => (
+        <li class="type-data rounded border border-line px-4 py-2 text-ink">{p}</li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- System diagram — the page centrepiece. -->
+  <Section aria-label="System diagram">
+    <p class="mb-6 type-data text-ink-dim">{diagramCaption}</p>
+    <SystemDiagram />
+    <p class="mt-6 type-data text-earth">{note}</p>
+  </Section>
+
+  <!-- Capability blocks -->
+  <Section aria-label="Capabilities">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      {capabilities.map((cap) => (
+        <div class="flex flex-col gap-4" data-reveal>
+          <h2 class="type-h3 text-ink">{cap.title}</h2>
+          <p class="type-body text-sm text-ink-dim">{cap.description}</p>
+          <SpecList title={cap.specs.title} items={cap.specs.items} class="mt-1" />
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <CtaBand line={cta.line} subline={cta.subline} button={cta.button} />
+</BaseLayout>
