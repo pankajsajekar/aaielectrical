@@ -1,0 +1,42 @@
+---
+/**
+ * SpecList — THE signature element. A bordered block with a monospace,
+ * two-column key/value list, styled like the label plate inside a distribution
+ * board. Reused on service pages, the portfolio lightbox, the About
+ * credentials list, and the automation protocol list.
+ *
+ * Accepts either a plain object ({ CONFIG: "3 BHK", ... }) or an array of
+ * { label, value } pairs so callers can control ordering explicitly.
+ */
+type Pair = { label: string; value: string };
+
+interface Props {
+  /** Optional header row, e.g. "CONCEALED WIRING". */
+  title?: string;
+  /** Key/value data. Object preserves insertion order; array is explicit. */
+  items: Record<string, string> | Pair[];
+  class?: string;
+}
+
+const { title, items, class: className = '' } = Astro.props;
+
+const rows: Pair[] = Array.isArray(items)
+  ? items
+  : Object.entries(items).map(([label, value]) => ({ label, value }));
+---
+
+<div class:list={['rounded border border-line bg-raised', className]}>
+  {title && (
+    <div class="border-b border-line px-4 py-3">
+      <span class="type-data text-ink">{title}</span>
+    </div>
+  )}
+  <dl class="divide-y divide-line">
+    {rows.map((row) => (
+      <div class="flex items-baseline justify-between gap-4 px-4 py-3">
+        <dt class="type-data text-ink-dim">{row.label}</dt>
+        <dd class="type-data text-right text-ink">{row.value}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

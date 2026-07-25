@@ -1,0 +1,48 @@
+---
+/**
+ * Button — primary / secondary.
+ *
+ *   primary   : filled `live`, text in `live-ink` (never black/white). One
+ *               primary CTA per viewport (design-system rule).
+ *   secondary : transparent, hairline `line` border, `ink` text; border + text
+ *               shift to `live` on hover.
+ *
+ * Renders an <a> when `href` is given, otherwise a <button>. Focus ring comes
+ * from the global :focus-visible rule; hover is a 150ms colour transition.
+ */
+interface Props {
+  variant?: 'primary' | 'secondary';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'primary',
+  href,
+  type = 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded px-5 py-3 type-body text-[15px] font-medium leading-none transition-colors duration-150 select-none';
+
+const variants: Record<string, string> = {
+  primary: 'bg-live text-live-ink hover:bg-live/90',
+  secondary:
+    'border border-line bg-transparent text-ink hover:border-live hover:text-live',
+};
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={[base, variants[variant], className]}
+  href={href}
+  type={href ? undefined : type}
+  {...rest}
+>
+  <slot />
+</Tag>

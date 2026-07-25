@@ -1,0 +1,158 @@
+/* ---------------------------------------------------------------------------
+   Self-hosted fonts (@fontsource) — no third-party request on load.
+   Only the weights the design system uses, and only the LATIN subset: the
+   audience is English/Latin, so shipping Cyrillic/Greek/Vietnamese @font-face
+   declarations would only bloat the render-blocking CSS. Latin covers all the
+   punctuation the copy uses (·, –, —, …).
+--------------------------------------------------------------------------- */
+@import '@fontsource/sora/latin-500.css';
+@import '@fontsource/sora/latin-600.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    @apply bg-base text-ink-dim;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: theme('fontFamily.body');
+    font-size: 15px; /* accessibility floor: >= 15px body on mobile */
+    line-height: 1.7;
+  }
+
+  @screen md {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    font-family: theme('fontFamily.display');
+    text-wrap: balance;
+  }
+
+  /* Links default to `live` — the phase/live-conductor accent. */
+  a {
+    color: inherit;
+  }
+
+  /* Visible keyboard focus on EVERY interactive element (a11y floor).
+     Uses :focus-visible so mouse clicks don't show the ring. */
+  :focus-visible {
+    outline: 2px solid theme('colors.live');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Consistent selection colour. */
+  ::selection {
+    background: theme('colors.live');
+    color: theme('colors.live-ink');
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Type scale — semantic classes. Components apply these instead of ad-hoc
+   font utilities, so the scale stays in one place. Sizes are fluid
+   (mobile -> desktop) per docs/design-system.md.
+--------------------------------------------------------------------------- */
+@layer components {
+  .type-h1 {
+    font-family: theme('fontFamily.display');
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    font-size: clamp(2rem, 1.1rem + 4.4vw, 3.25rem); /* 32 -> 52 */
+  }
+
+  .type-h2 {
+    font-family: theme('fontFamily.display');
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-size: clamp(1.5rem, 1.15rem + 1.7vw, 2.125rem); /* 24 -> 34 */
+  }
+
+  .type-h3 {
+    font-family: theme('fontFamily.display');
+    font-weight: 500;
+    line-height: 1.3;
+    font-size: clamp(1.125rem, 1.03rem + 0.45vw, 1.3125rem); /* 18 -> 21 */
+  }
+
+  .type-body {
+    font-family: theme('fontFamily.body');
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* The monospace "data" voice: eyebrows, spec values, stats, licence numbers,
+     phone numbers, captions on technical data. Uppercase, letter-spaced. */
+  .type-data {
+    font-family: theme('fontFamily.mono');
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: clamp(0.625rem, 0.6rem + 0.12vw, 0.6875rem); /* 10 -> 11 */
+    line-height: 1.5;
+  }
+
+  .type-caption {
+    font-family: theme('fontFamily.body');
+    font-weight: 400;
+    font-size: 13px;
+    @apply text-ink-dim;
+  }
+
+  /* Constrain running prose to a comfortable measure. */
+  .prose-measure {
+    max-width: theme('maxWidth.prose');
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion — everything is gated behind (prefers-reduced-motion: no-preference)
+   AND behind `html.js` so that with JS off, reveal targets are never stuck
+   hidden. Default (no JS / reduced motion) = fully visible, no transform.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(60px);
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+  }
+
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Section-heading underline: scales 0 -> full width, 300ms, on entry. */
+  html.js .heading-underline {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms ease-out;
+  }
+
+  html.js .heading-underline.is-visible {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "filename": "wiring-01.jpg",
+    "category": "electrical",
+    "caption": "Concealed wiring — 3BHK, Baner",
+    "alt": "Concealed conduit and copper wiring routed through a wall channel before plastering, in a three-bedroom flat.",
+    "specs": {
+      "CONFIG": "3 BHK",
+      "AREA": "1,150 SQ FT",
+      "CIRCUITS": "14",
+      "DB": "12-WAY, DP MCB"
+    }
+  },
+  {
+    "filename": "wiring-02.jpg",
+    "category": "electrical",
+    "caption": "Circuit layout marking — new construction",
+    "alt": "Circuit routes marked in chalk across a bare brick wall in a new-construction flat before conduit chasing."
+  },
+  {
+    "filename": "wiring-03.jpg",
+    "category": "electrical",
+    "caption": "Conduit routing — kitchen circuits",
+    "alt": "PVC conduit runs fixed along a kitchen wall feeding appliance and socket circuits."
+  },
+  {
+    "filename": "wiring-04.jpg",
+    "category": "electrical",
+    "caption": "Point wiring — living room",
+    "alt": "Wall boxes and pulled cable at switch and socket points in a living room during first fix."
+  },
+  {
+    "filename": "db-panel-01.jpg",
+    "category": "electrical",
+    "caption": "DB dressing — 12-way, double-pole MCB",
+    "alt": "A neatly dressed twelve-way distribution board with combed cabling and double-pole MCBs.",
+    "specs": {
+      "BOARD": "12-WAY",
+      "MAIN": "DP MCB, 40A",
+      "RCCB": "30mA, WET AREAS",
+      "EARTH": "SEPARATE BUS"
+    }
+  },
+  {
+    "filename": "db-panel-02.jpg",
+    "category": "electrical",
+    "caption": "Panel labelling and circuit schedule",
+    "alt": "Printed circuit schedule fixed inside a distribution board door, each MCB labelled to its circuit."
+  },
+  {
+    "filename": "db-panel-03.jpg",
+    "category": "electrical",
+    "caption": "RCCB installation — wet area circuits",
+    "alt": "A residual-current circuit breaker installed to protect kitchen and bathroom circuits in a distribution board."
+  },
+  {
+    "filename": "earthing-01.jpg",
+    "category": "electrical",
+    "caption": "Chemical earthing pit — 2m",
+    "alt": "A two-metre chemical earthing electrode installed in a pit with backfill compound before covering.",
+    "specs": {
+      "TYPE": "CHEMICAL",
+      "DEPTH": "2 M",
+      "RESISTANCE": "MEASURED AT HANDOVER"
+    }
+  },
+  {
+    "filename": "controller-01.jpg",
+    "category": "automation",
+    "caption": "Custom controller — 8-channel relay board",
+    "alt": "A custom-built eight-channel relay control board wired on a DIN rail inside an enclosure.",
+    "specs": {
+      "CHANNELS": "8 RELAY",
+      "BUS": "RS485 / MODBUS",
+      "LINK": "WI-FI",
+      "FALLBACK": "LOCAL CONTROL"
+    }
+  },
+  {
+    "filename": "controller-02.jpg",
+    "category": "automation",
+    "caption": "Controller enclosure and wiring",
+    "alt": "The inside of a wall-mounted controller enclosure showing labelled low-voltage wiring and terminal blocks."
+  },
+  {
+    "filename": "lighting-01.jpg",
+    "category": "automation",
+    "caption": "RGB scene lighting — living room cove",
+    "alt": "RGB cove lighting switched on in a living room ceiling recess in the evening."
+  },
+  {
+    "filename": "lighting-02.jpg",
+    "category": "automation",
+    "caption": "Tunable white — bedroom",
+    "alt": "Tunable-white LED lighting set to a warm tone in a bedroom."
+  },
+  {
+    "filename": "sensor-01.jpg",
+    "category": "automation",
+    "caption": "Motion sensor module — corridor",
+    "alt": "A ceiling-mounted motion sensor module installed in a corridor and wired into the control system."
+  },
+  {
+    "filename": "sensor-02.jpg",
+    "category": "automation",
+    "caption": "Ambient light sensor integration",
+    "alt": "An ambient light sensor mounted near a window, integrated into the lighting control logic."
+  }
+]

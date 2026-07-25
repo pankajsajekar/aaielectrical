@@ -1,0 +1,4 @@
+Portfolio and content photos live here. Filenames are FINAL (wiring-01.jpg,
+db-panel-01.jpg, controller-01.jpg, about-portrait.jpg, …) per src/content/portfolio.json.
+Real photos from the client will overwrite these later — do not rename paths.
+No images are committed yet; see CONTENT-TODO.md.

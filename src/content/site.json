@@ -1,0 +1,33 @@
+{
+  "name": "AAI Electrical Contractor",
+  "shortName": "AAI",
+  "wordmarkSuffix": "ELECTRICAL",
+  "owner": "Vijay Patil",
+  "phone": "+91 7798862721",
+  "phoneHref": "tel:+917798862721",
+  "whatsapp": "917798862721",
+  "whatsappMessage": "Hi Vijay, I'd like a quote for electrical work.",
+  "email": "info@aaielectrical.in",
+  "licence": "Licensed Electrical Contractor, Govt. of Maharashtra",
+  "licenceNo": "MH/EC/XXXXXX",
+  "base": "Pune, Maharashtra",
+  "hours": "Mon–Sat, 9:00–19:00. Emergency callouts on request.",
+  "areas": [
+    "Pune",
+    "Pimpri-Chinchwad",
+    "Wakad",
+    "Baner",
+    "Aundh",
+    "Hinjewadi",
+    "Kharadi",
+    "Wagholi"
+  ],
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Electrical", "href": "/electrical" },
+    { "label": "Automation", "href": "/automation" },
+    { "label": "Portfolio", "href": "/portfolio" },
+    { "label": "Contact", "href": "/contact" }
+  ]
+}

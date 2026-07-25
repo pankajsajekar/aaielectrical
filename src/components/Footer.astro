@@ -1,0 +1,68 @@
+---
+/**
+ * Footer — four columns on desktop, stacked on mobile. Contact details,
+ * service links, service areas, and the licence number in mono. Copyright line.
+ */
+import site from '../content/site.json';
+
+const year = new Date().getFullYear();
+
+const serviceLinks = [
+  { label: 'Electrical wiring', href: '/electrical' },
+  { label: 'Smart automation', href: '/automation' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'About', href: '/about' },
+];
+---
+
+<footer class="border-t border-line bg-base">
+  <div class="mx-auto max-w-content px-5 py-14 md:px-8 md:py-24">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-4">
+      <!-- Contact -->
+      <div class="flex flex-col gap-3">
+        <span class="type-data text-ink-dim">Contact</span>
+        <a href={site.phoneHref} class="type-data text-ink transition-colors hover:text-live">
+          {site.phone}
+        </a>
+        <a href={`mailto:${site.email}`} class="type-body text-sm text-ink-dim transition-colors hover:text-live">
+          {site.email}
+        </a>
+        <span class="type-body text-sm text-ink-dim">{site.hours}</span>
+      </div>
+
+      <!-- Services -->
+      <nav class="flex flex-col gap-3" aria-label="Footer services">
+        <span class="type-data text-ink-dim">Services</span>
+        {serviceLinks.map((item) => (
+          <a href={item.href} class="type-body text-sm text-ink-dim transition-colors hover:text-live">
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Areas -->
+      <div class="flex flex-col gap-3">
+        <span class="type-data text-ink-dim">Service areas</span>
+        <ul class="flex flex-col gap-2">
+          {site.areas.map((area) => (
+            <li class="type-body text-sm text-ink-dim">{area}</li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Licence -->
+      <div class="flex flex-col gap-3">
+        <span class="type-data text-ink-dim">Licence</span>
+        <span class="type-body text-sm text-ink-dim">{site.licence}</span>
+        <span class="type-data text-earth">Lic. No. {site.licenceNo}</span>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <span class="type-data text-ink-dim">
+        © {year} {site.name}
+      </span>
+      <span class="type-data text-ink-dim">{site.base}</span>
+    </div>
+  </div>
+</footer>

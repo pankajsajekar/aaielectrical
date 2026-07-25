@@ -1,0 +1,71 @@
+---
+/**
+ * TEMPORARY — primitives preview.
+ *
+ * This is NOT the home page. It exists so the shared layout and the five
+ * primitives can be reviewed at 375 / 768 / 1440px before any real page is
+ * built. It will be REPLACED by the real six-section home page in the next
+ * task. Do not build on top of this file.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import SpecList from '../components/SpecList.astro';
+import StatBlock from '../components/StatBlock.astro';
+---
+
+<BaseLayout
+  title="Primitives preview"
+  description="Internal scaffold preview of the AAI Electrical design-system primitives."
+>
+  <!-- Intro / Button primitive -->
+  <Section aria-label="Buttons">
+    <SectionHeading eyebrow="SCAFFOLD · NOT THE HOME PAGE" title="Design-system primitives" />
+    <p class="prose-measure mt-6 type-body text-ink-dim">
+      A review surface for the shared layout, tokens, and the five primitives.
+      This page is replaced when the real home page is built.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <Button href="/contact" variant="primary">Get a free quote</Button>
+      <Button href="/portfolio" variant="secondary">View our work</Button>
+    </div>
+  </Section>
+
+  <!-- StatBlock primitive -->
+  <Section aria-label="Stat blocks">
+    <SectionHeading eyebrow="STATBLOCK" title="Stat row" />
+    <div class="mt-8 grid grid-cols-2 gap-8 border-t border-line pt-8 md:grid-cols-4">
+      <StatBlock value="120+" label="Flats wired" />
+      <StatBlock value="8 yrs" label="Experience" />
+      <StatBlock value="24 hr" label="Quote turnaround" />
+      <StatBlock value="ISI" label="Rated materials only" />
+    </div>
+  </Section>
+
+  <!-- SpecList primitive (the signature element) -->
+  <Section aria-label="Spec lists" raised>
+    <SectionHeading eyebrow="SPECLIST" title="The signature block" />
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <SpecList
+        title="CONCEALED WIRING"
+        items={{
+          CONFIG: '3 BHK',
+          AREA: '1,150 SQ FT',
+          CIRCUITS: '14',
+          DB: '12-WAY, DP MCB',
+          EARTHING: 'CHEMICAL, 2M',
+        }}
+      />
+      <SpecList
+        title="CUSTOM CONTROLLER"
+        items={{
+          CHANNELS: '8 RELAY',
+          BUS: 'RS485 / MODBUS',
+          LINK: 'WI-FI',
+          FALLBACK: 'LOCAL CONTROL',
+        }}
+      />
+    </div>
+  </Section>
+</BaseLayout>

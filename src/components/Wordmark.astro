@@ -1,0 +1,24 @@
+---
+/**
+ * Wordmark — set in type, not a logo. `AAI` in Sora 600 beside the suffix
+ * ("ELECTRICAL") in mono, uppercase and letter-spaced. There is deliberately
+ * no logo (CLAUDE.md placeholder rules).
+ */
+import site from '../content/site.json';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<a
+  href="/"
+  class:list={['inline-flex items-baseline gap-2', className]}
+  aria-label={`${site.name} — home`}
+>
+  <span class="font-display text-lg font-semibold tracking-tight text-ink">
+    {site.shortName}
+  </span>
+  <span class="type-data text-ink-dim">{site.wordmarkSuffix}</span>
+</a>
