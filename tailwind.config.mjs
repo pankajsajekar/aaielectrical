@@ -28,7 +28,7 @@ export default {
         'paper-2': '#EDEAE3', // alternating section surface
         ink: '#16181C', // dark bands, footer, mobile bar, headings
         'ink-soft': '#57544D', // body copy, captions
-        copper: '#A8562B', // primary CTA, links, mono eyebrows — light surfaces only
+        copper: '#A3532A', // primary CTA, links, mono eyebrows — light surfaces only (AA-tuned)
         'copper-lt': '#C97B45', // buttons and links on ink surfaces only
         rule: '#D8D4CA', // hairline borders on light surfaces
         'rule-ink': '#2E3238', // hairline borders inside ink bands
