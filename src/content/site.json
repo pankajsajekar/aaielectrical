@@ -10,17 +10,15 @@
   "email": "info@aaielectrical.in",
   "licence": "Licensed Electrical Contractor, Govt. of Maharashtra",
   "licenceNo": "MH/EC/XXXXXX",
-  "base": "Pune, Maharashtra",
+  "base": "Thane, Maharashtra",
   "hours": "Mon–Sat, 9:00–19:00. Emergency callouts on request.",
   "areas": [
-    "Pune",
-    "Pimpri-Chinchwad",
-    "Wakad",
-    "Baner",
-    "Aundh",
-    "Hinjewadi",
-    "Kharadi",
-    "Wagholi"
+    "Mumbai",
+    "Thane",
+    "Navi Mumbai",
+    "Kalyan-Dombivli",
+    "Mira-Bhayandar",
+    "Pune"
   ],
   "nav": [
     { "label": "Home", "href": "/" },

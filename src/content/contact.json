@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Contact — Request an Electrical or Automation Quote in Pune",
-    "description": "Request an electrical or automation quote in Pune. Free site visit, quote within 24 hours."
+    "title": "Contact — Request an Electrical or Automation Quote in Mumbai & Pune",
+    "description": "Request an electrical or automation quote across Mumbai, Thane, and Pune. Free site visit, quote within 24 hours."
   },
-  "eyebrow": "CONTACT · PUNE AND PCMC",
+  "eyebrow": "CONTACT · MUMBAI · THANE · PUNE",
   "h1": "Get a quote.",
-  "intro": "Send the details below, or call directly. Quotes usually come back within 24 hours, and site visits are free within Pune and PCMC.",
+  "intro": "Send the details below, or call directly. Quotes usually come back within 24 hours, and site visits are free across Mumbai, Thane, and Navi Mumbai.",
   "services": [
     { "value": "electrical", "label": "Electrical wiring" },
     { "value": "automation", "label": "Smart automation" }

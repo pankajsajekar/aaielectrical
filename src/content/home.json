@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Licensed Electrical Contractor in Pune",
-    "description": "Licensed electrical contractor in Pune. Concealed wiring, DB panels, earthing, and custom smart-home automation. BE Electrical, CDAC IoT. Free site visit."
+    "title": "Licensed Electrical Contractor in Mumbai & Pune",
+    "description": "Licensed electrical contractor serving Mumbai, Thane, Navi Mumbai, and Pune. Concealed wiring, DB panels, earthing, and custom smart-home automation. BE Electrical, CDAC IoT. Free site visit."
   },
   "hero": {
-    "eyebrow": "LICENSED CONTRACTOR · PUNE",
+    "eyebrow": "LICENSED CONTRACTOR · MUMBAI · THANE",
     "h1": "Electrical work, engineered properly.",
-    "intro": "Concealed wiring, distribution boards, and custom smart-home automation for flats and villas across Pune. Designed and installed by a qualified electrical engineer, not subcontracted out.",
+    "intro": "Concealed wiring, distribution boards, and custom smart-home automation for flats and villas across Mumbai, Thane, and Pune. Designed and installed by a qualified electrical engineer, not subcontracted out.",
     "primaryCta": { "label": "Get a free quote", "href": "/contact" },
     "secondaryCta": { "label": "View our work", "href": "/portfolio" },
     "stats": [
-      { "value": "120+", "label": "Flats wired" },
-      { "value": "8 yrs", "label": "Experience" },
+      { "value": "25+", "label": "Flats wired" },
+      { "value": "4 yrs", "label": "Experience" },
       { "value": "24 hr", "label": "Quote turnaround" },
       { "value": "ISI", "label": "Rated materials only" }
     ]
@@ -62,15 +62,15 @@
     "items": [
       {
         "quote": "The wiring was finished on schedule and the DB panel is the cleanest I've seen in any flat in this building.",
-        "attribution": "R. Deshmukh · 2BHK, Wakad"
+        "attribution": "R. Deshmukh · 2BHK, Ghodbunder Road, Thane"
       },
       {
         "quote": "He drew up the circuit layout before starting, walked us through it, and stuck to it. No surprises, no extra charges at the end.",
-        "attribution": "S. Kulkarni · 3BHK, Baner"
+        "attribution": "S. Kulkarni · 3BHK, Vashi, Navi Mumbai"
       },
       {
         "quote": "We wanted app-controlled lighting in the living room. He built the controller himself and it has run without a fault for over a year.",
-        "attribution": "A. Shaikh · Villa, Kharadi"
+        "attribution": "A. Shaikh · Villa, Pune"
       }
     ]
   },

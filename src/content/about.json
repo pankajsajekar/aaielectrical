@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "About — Engineering-led Electrical Contracting in Pune",
-    "description": "Engineering-led electrical contracting in Pune. Qualifications, licensing, and how projects are planned and documented."
+    "title": "About — Engineering-led Electrical Contracting in Mumbai & Pune",
+    "description": "Engineering-led electrical contracting across Mumbai, Thane, and Pune. Qualifications, licensing, and how projects are planned and documented."
   },
   "eyebrow": "ABOUT · VIJAY PATIL",
   "h1": "Engineering-led electrical contracting.",
@@ -9,14 +9,14 @@
     { "year": "20XX", "title": "BE Electrical Engineering", "institution": "[University]" },
     { "year": "20XX", "title": "PG Diploma in IoT and Embedded Systems", "institution": "CDAC" },
     { "year": "20XX", "title": "Licensed as an electrical contractor", "institution": "Govt. of Maharashtra" },
-    { "year": "20XX", "title": "AAI Electrical Contractor founded", "institution": "Pune" }
+    { "year": "20XX", "title": "AAI Electrical Contractor founded", "institution": "Thane" }
   ],
   "portrait": {
     "src": "/images/about-portrait.jpg",
     "alt": "Vijay Patil, licensed electrical contractor, working on a distribution board on site."
   },
   "body": [
-    "Vijay Patil started AAI Electrical Contractor after a decade split between electrical engineering and embedded systems. The combination is unusual in residential contracting: most electricians can wire a flat, and most automation installers can configure a hub, but very few can design the circuit layout and build the controller that runs on top of it.",
+    "Vijay Patil started AAI Electrical Contractor after training in both electrical engineering and embedded systems. The combination is unusual in residential contracting: most electricians can wire a flat, and most automation installers can configure a hub, but very few can design the circuit layout and build the controller that runs on top of it.",
     "Every project starts with a drawing. Circuit loads are calculated before any conduit goes into a wall, the distribution board is planned around how the family actually uses the space, and the layout is handed over documented so the next person who opens that panel knows what they're looking at.",
     "Materials are ISI-rated only. Work is tested and certified before handover."
   ],

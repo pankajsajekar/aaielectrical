@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Smart Home Automation in Pune",
-    "description": "Custom smart-home controllers, scene lighting, and sensor integration in Pune. Modbus, RS485, and Wi-Fi, with local fallback control."
+    "title": "Smart Home Automation in Mumbai & Pune",
+    "description": "Custom smart-home controllers, scene lighting, and sensor integration across Mumbai, Thane, and Pune. Modbus, RS485, and Wi-Fi, with local fallback control."
   },
-  "eyebrow": "AUTOMATION · PUNE",
+  "eyebrow": "AUTOMATION · MUMBAI · THANE",
   "h1": "Smart systems, built not bought.",
   "intro": "Custom controllers designed around the property, using the same protocols found in industrial control — not a shelf full of incompatible consumer hubs.",
   "protocols": ["MODBUS", "RS485", "WI-FI", "WEBSOCKETS"],
