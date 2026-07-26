@@ -26,7 +26,7 @@ const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.wh
           aria-current={isActive(item.href) ? 'page' : undefined}
         >{item.label}</a>
       ))}
-      <a href="/contact" class="flex items-center gap-2 rounded bg-copper px-[18px] py-[11px] text-sm font-semibold text-white transition-colors hover:bg-copper-hi hover:text-white">
+      <a href="/contact" class="flex items-center gap-2 rounded bg-copper px-[18px] py-[11px] text-sm font-semibold text-white transition-colors hover:bg-copper-dk hover:text-white">
         Get a quote <span class="mono text-[11px] opacity-75">24 HR</span>
       </a>
     </nav>
@@ -52,7 +52,7 @@ const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.wh
   </div>
   <nav class="flex flex-col divide-y divide-paper/10 px-5" aria-label="Primary mobile">
     {site.nav.map((item) => (
-      <a href={item.href} class:list={['py-5 text-lg', isActive(item.href) ? 'text-copper' : 'text-paper']} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+      <a href={item.href} class:list={['py-5 text-lg', isActive(item.href) ? 'text-copper-hi' : 'text-paper']} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
     ))}
   </nav>
   <div class="mt-auto grid grid-cols-2 gap-3 border-t border-paper/10 p-5">

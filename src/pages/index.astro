@@ -36,9 +36,9 @@ const jsonLd = {
           <h1 class="h-hero max-w-[14ch]">{hero.h1}</h1>
           <p class="mt-7 max-w-[52ch] text-[19px] leading-relaxed text-dim">{hero.intro}</p>
           <div class="mt-10 flex flex-wrap gap-3.5">
-            <a href={hero.primaryCta.href} class="rounded bg-copper px-[26px] py-4 text-[15px] font-semibold text-white hover:bg-copper-hi hover:text-white">{hero.primaryCta.label}</a>
+            <a href={hero.primaryCta.href} class="rounded bg-copper px-[26px] py-4 text-[15px] font-semibold text-white hover:bg-copper-dk hover:text-white">{hero.primaryCta.label}</a>
             <a href={hero.secondaryCta.href} class="rounded border border-paper/25 px-[26px] py-4 text-[15px] font-medium text-paper hover:border-paper hover:text-paper">{hero.secondaryCta.label}</a>
-            <a href={site.phoneHref} class="flex items-center px-2 py-4 text-[15px] font-medium text-paper hover:text-copper">{site.phone}</a>
+            <a href={site.phoneHref} class="flex items-center px-2 py-4 text-[15px] font-medium text-paper hover:text-copper-hi">{site.phone}</a>
           </div>
         </div>
         <div class="relative h-[340px] border border-paper/15 bg-ink sm:h-[440px] lg:h-[560px]">
@@ -90,7 +90,7 @@ const jsonLd = {
               ))}
             </ul>
             <div class="mt-auto p-6 md:p-8">
-              <a href={card.link.href} class:list={['inline-flex items-center gap-2.5 rounded px-6 py-3.5 text-[15px] font-semibold', card.linkStyle === 'copper' ? 'bg-copper text-white hover:bg-copper-hi hover:text-white' : 'bg-ink text-paper hover:bg-ink-3 hover:text-paper']}>
+              <a href={card.link.href} class:list={['inline-flex items-center gap-2.5 rounded px-6 py-3.5 text-[15px] font-semibold', card.linkStyle === 'copper' ? 'bg-copper text-white hover:bg-copper-dk hover:text-white' : 'bg-ink text-paper hover:bg-ink-3 hover:text-paper']}>
                 {card.link.label}<span class="mono text-[12px] opacity-70">→</span>
               </a>
             </div>
@@ -219,7 +219,7 @@ const jsonLd = {
   <section class="bg-copper text-white">
     <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-8 px-5 py-20 md:px-8">
       <div>
-        <div class="mono text-[11px] tracking-[0.18em] text-white/75">{cta.eyebrow}</div>
+        <div class="mono text-[11px] tracking-[0.18em] text-white">{cta.eyebrow}</div>
         <h2 class="h-lg mt-4 max-w-[24ch] text-white">{cta.h2}</h2>
       </div>
       <div class="flex flex-wrap gap-3">

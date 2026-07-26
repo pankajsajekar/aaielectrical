@@ -24,14 +24,15 @@ export default {
         paper: '#F5F3EF', // light section surface + primary text on dark
         'paper-2': '#EFEBE2', // warm light band (testimonials)
         card: '#FFFFFF', // white cards / form fields
-        copper: '#C6602B', // accent, primary CTA, links
-        'copper-hi': '#E2853F', // accent hover
+        copper: '#A75124', // accent, primary CTA, links (AA on light + under white fills)
+        'copper-hi': '#E2853F', // lighter copper — accent TEXT on dark surfaces only
+        'copper-dk': '#8C441C', // darker copper — fill/link hover (keeps white labels AA)
         // text on light
         body: '#55524B', // body copy on light
         'body-2': '#2A2A28', // stronger body (form values)
-        muted: '#8C8578', // mono labels on light
-        'muted-2': '#A9A49A', // fainter mono on light
-        placeholder: '#9A968C',
+        muted: '#6F695F', // mono labels on light (AA)
+        'muted-2': '#6C6963', // fainter mono on light (AA)
+        placeholder: '#78756D', // input placeholder (AA on white)
         // text on dark
         dim: '#B0B5BC', // body copy on dark
         nav: '#B9BDC4', // nav links on dark

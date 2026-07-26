@@ -156,7 +156,7 @@ export default function ContactForm({ sitekey, whatsapp }: { sitekey?: string; w
         <button
           type="submit"
           disabled={!ready || status === 'submitting'}
-          className={'rounded px-[30px] py-[17px] text-[16px] font-semibold text-white transition-colors ' + (ready && status !== 'submitting' ? 'cursor-pointer bg-copper hover:bg-copper-hi' : 'cursor-not-allowed bg-disabled')}
+          className={'rounded px-[30px] py-[17px] text-[16px] font-semibold text-white transition-colors ' + (ready && status !== 'submitting' ? 'cursor-pointer bg-copper hover:bg-copper-dk' : 'cursor-not-allowed bg-disabled')}
         >{status === 'submitting' ? f.submitting : f.submit}</button>
         <span className="mono text-[11px] tracking-[0.1em] text-muted">{hint}</span>
       </div>

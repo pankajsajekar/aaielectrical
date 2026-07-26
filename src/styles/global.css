@@ -32,7 +32,7 @@
   }
   /* Links default to copper; components override where needed. */
   a { color: theme('colors.copper'); text-decoration: none; }
-  a:hover { color: theme('colors.copper-hi'); }
+  a:hover { color: theme('colors.copper-dk'); }
 
   ::selection { background: theme('colors.copper'); color: #fff; }
   input::placeholder, textarea::placeholder { color: theme('colors.placeholder'); }
@@ -85,7 +85,7 @@
 @layer components {
   .btn { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 2px; font-weight: 600; font-size: 15px; line-height: 1; white-space: nowrap; transition: background-color 150ms, border-color 150ms, color 150ms; }
   .btn-copper { background: theme('colors.copper'); color: #fff; }
-  .btn-copper:hover { background: theme('colors.copper-hi'); color: #fff; }
+  .btn-copper:hover { background: theme('colors.copper-dk'); color: #fff; }
   .btn-dark { background: theme('colors.ink'); color: theme('colors.paper'); }
   .btn-dark:hover { background: theme('colors.ink-3'); color: theme('colors.paper'); }
   .btn-outline-dark { border: 1px solid rgba(245, 243, 239, 0.25); color: theme('colors.paper'); }

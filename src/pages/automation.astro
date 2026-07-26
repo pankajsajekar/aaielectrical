@@ -51,7 +51,7 @@ const { meta, hero, capabilities, stack, compare, delivery } = automation;
       <div class="border border-paper/[0.14]">
         {stack.rows.map((r, i) => (
           <div class:list={['grid grid-cols-[0.7fr_1.3fr] gap-6 px-[26px] py-5', i < stack.rows.length - 1 && 'border-b border-paper/10']}>
-            <span class="mono text-[13px] text-copper">{r.proto}</span>
+            <span class="mono text-[13px] text-copper-hi">{r.proto}</span>
             <span class="text-[16px] text-dim">{r.desc}</span>
           </div>
         ))}
@@ -72,7 +72,7 @@ const { meta, hero, capabilities, stack, compare, delivery } = automation;
           </ul>
         </div>
         <div class="bg-ink p-8 text-paper">
-          <div class="mono text-[11px] tracking-[0.14em] text-copper">{compare.built.label}</div>
+          <div class="mono text-[11px] tracking-[0.14em] text-copper-hi">{compare.built.label}</div>
           <ul class="mt-5 list-none p-0">
             {compare.built.items.map((it) => <li class="border-t border-paper/[0.14] py-3 text-[16px] text-dim">{it}</li>)}
           </ul>
