@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#101215" />
+<title>Contact · AAI Electrical Contractor</title>
+<meta name="description" content="Licensed electrical contractor serving Mumbai, Thane, Navi Mumbai and Pune. Concealed wiring, DB panels, earthing and custom smart-home automation." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101215;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+a{color:#C6602B;text-decoration:none}
+a:hover{color:#E2853F}
+::selection{background:#C6602B;color:#fff}
+input,select,textarea{font-family:Archivo,system-ui,sans-serif;max-width:100%}
+input::placeholder,textarea::placeholder{color:#9A968C}
+#rail{-ms-overflow-style:none}
+#rail::-webkit-scrollbar{display:none}
+.slot{width:100%;height:100%;min-height:110px;border:1px dashed rgba(140,133,120,0.55);background:rgba(140,133,120,0.08);display:flex;align-items:center;justify-content:center;padding:14px;text-align:center}
+.slot span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8C8578;max-width:24ch;line-height:1.5}
+.chip{border:1px solid #D8D4CB;background:#fff;color:#16181C;font-size:15px;font-weight:500;padding:12px 18px;border-radius:2px;cursor:pointer}
+.chip.on{border-color:#C6602B;background:#C6602B;color:#fff}
+.vbox{width:22px;height:22px;border:1px solid #C3BDB2;background:#fff;color:#fff;border-radius:2px;cursor:pointer;font-size:13px;line-height:1;padding:0}
+.vbox.on{border-color:#C6602B;background:#C6602B}
+.submitBtn{background:#C3BDB2;color:#fff;font-size:16px;font-weight:600;padding:17px 30px;border:0;border-radius:2px;cursor:not-allowed}
+.submitBtn.on{background:#C6602B;cursor:pointer}
+.submitBtn.on:hover{background:#E2853F}
+img{max-width:100%}
+@media (max-width:860px){
+  header nav a:not(:last-child){display:none}
+  h1{font-size:40px !important;line-height:1.05 !important}
+  h2{font-size:28px !important}
+  h3{font-size:26px !important}
+}
+.p1:hover{color:#F5F3EF !important}
+.p2:hover{color:#F5F3EF !important}
+.p3:hover{color:#F5F3EF !important}
+.p4:hover{color:#F5F3EF !important}
+.p5:hover{color:#F5F3EF !important}
+.p6:hover{color:#F5F3EF !important}
+.p7:hover{background:#E2853F !important;color:#fff !important}
+.p8:hover{background:#E2853F !important;color:#fff !important}
+.p9:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p10:hover{color:#C6602B !important}
+.p11:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p12:hover{background:#E2853F !important;color:#fff !important}
+.p13:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p14:hover{border-color:#16181C !important;color:#16181C !important}
+.p15:hover{border-color:#16181C !important;background:#E4DFD4 !important}
+.p16:hover{border-color:#16181C !important;background:#E4DFD4 !important}
+.p17:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p18:hover{background:#F5F3EF !important;color:#16181C !important}
+.p19:hover{border-color:#fff !important;background:rgba(255,255,255,0.12) !important;color:#fff !important}
+.p20:hover{color:#F5F3EF !important}
+.p21:hover{color:#F5F3EF !important}
+.p22:hover{color:#F5F3EF !important}
+.p23:hover{color:#F5F3EF !important}
+.p24:hover{background:#E2853F !important;color:#fff !important}
+.p25:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p26:hover{color:#F5F3EF !important}
+.p27:hover{color:#F5F3EF !important}
+.p28:hover{color:#F5F3EF !important}
+.p29:hover{color:#F5F3EF !important}
+.p30:hover{color:#F5F3EF !important}
+.p31:hover{color:#F5F3EF !important}
+.p32:hover{background:#E2853F !important;color:#fff !important}
+.p33:hover{color:#F5F3EF !important}
+.p34:hover{color:#F5F3EF !important}
+.p35:hover{color:#F5F3EF !important}
+.p36:hover{color:#F5F3EF !important}
+.p37:hover{background:#E2853F !important;color:#fff !important}
+.p38:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p39:hover{color:#F5F3EF !important}
+.p40:hover{color:#F5F3EF !important}
+.p41:hover{color:#F5F3EF !important}
+.p42:hover{color:#F5F3EF !important}
+.p43:hover{color:#F5F3EF !important}
+.p44:hover{color:#F5F3EF !important}
+.p45:hover{background:#E2853F !important;color:#fff !important}
+.p46:hover{background:#E2853F !important;color:#fff !important}
+.p47:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p48:hover{color:#F5F3EF !important}
+.p49:hover{color:#F5F3EF !important}
+.p50:hover{color:#F5F3EF !important}
+.p51:hover{color:#F5F3EF !important}
+.p52:hover{background:#E2853F !important;color:#fff !important}
+.p53:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p54:hover{color:#F5F3EF !important}
+.p55:hover{color:#F5F3EF !important}
+.p56:hover{color:#F5F3EF !important}
+.p57:hover{color:#F5F3EF !important}
+.p58:hover{color:#F5F3EF !important}
+.p59:hover{color:#F5F3EF !important}
+.p60:hover{background:#E2853F !important;color:#fff !important}
+.p61:hover{background:#E2853F !important;color:#fff !important}
+.p62:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p63:hover{color:#F5F3EF !important}
+.p64:hover{color:#F5F3EF !important}
+.p65:hover{color:#F5F3EF !important}
+.p66:hover{color:#F5F3EF !important}
+.p67:hover{background:#E2853F !important;color:#fff !important}
+.p68:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p69:hover{color:#F5F3EF !important}
+.p70:hover{color:#F5F3EF !important}
+.p71:hover{color:#F5F3EF !important}
+.p72:hover{color:#F5F3EF !important}
+.p73:hover{color:#F5F3EF !important}
+.p74:hover{color:#F5F3EF !important}
+.p75:hover{background:#E2853F !important;color:#fff !important}
+.p76:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p77:hover{color:#F5F3EF !important}
+.p78:hover{color:#F5F3EF !important}
+.p79:hover{color:#F5F3EF !important}
+.p80:hover{color:#F5F3EF !important}
+.p81:hover{background:#E2853F !important;color:#fff !important}
+.p82:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p83:hover{color:#F5F3EF !important}
+.p84:hover{color:#F5F3EF !important}
+.p85:hover{color:#F5F3EF !important}
+.p86:hover{color:#F5F3EF !important}
+.p87:hover{color:#F5F3EF !important}
+.p88:hover{color:#F5F3EF !important}
+.p89:hover{background:#E2853F !important;color:#fff !important}
+.p90:hover{background:#171A1E !important;color:#F5F3EF !important}
+.p91:hover{background:#171A1E !important;color:#F5F3EF !important}
+.p92:hover{background:#171A1E !important;color:#F5F3EF !important}
+.p93:hover{background:#E2853F !important;color:#fff !important}
+.p94:hover{border-color:#16181C !important}
+.p95:focus{border-color:#C6602B !important}
+.p96:focus{border-color:#C6602B !important}
+.p97:focus{border-color:#C6602B !important}
+.p98:focus{border-color:#C6602B !important}
+.p99:focus{border-color:#C6602B !important}
+.p100:focus{border-color:#C6602B !important}
+.p101:focus{border-color:#C6602B !important}
+.p102:focus{border-color:#C6602B !important}
+.p103:hover{background:#E2853F !important;color:#fff !important}
+.p104:hover{color:#F5F3EF !important}
+.p105:hover{color:#F5F3EF !important}
+.p106:hover{color:#F5F3EF !important}
+.p107:hover{color:#F5F3EF !important}
+.p108:hover{background:#E2853F !important;color:#fff !important}
+.p109:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}</style>
+</head>
+<body>
+
+
+<div style="background:#101215;color:#F5F3EF;padding-top:74px">
+  
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(16,18,21,0.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,243,239,0.1);font-family:Archivo,system-ui,sans-serif">
+  <div style="max-width:1240px;margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="index.html" style="display:flex;align-items:baseline;gap:10px;color:#F5F3EF;text-decoration:none">
+      <span style="font-size:17px;font-weight:700;letter-spacing:0.12em">AAI ELECTRICAL</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#7E848E">MH/EC/XXXXXX</span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:28px">
+      <a class="p83" href="index.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Home</a>
+      <a class="p84" href="about.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">About</a>
+      <a class="p85" href="electrical.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Electrical</a>
+      <a class="p86" href="automation.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Automation</a>
+      <a class="p87" href="portfolio.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Portfolio</a>
+      <a class="p88" href="contact.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Contact</a>
+      <a class="p89" href="contact.html" style="display:flex;align-items:center;gap:8px;background:#C6602B;color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:2px;text-decoration:none">Get a quote
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:0.75">24 HR</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+  <section style="position:relative;border-bottom:1px solid rgba(245,243,239,0.1);overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(245,243,239,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,243,239,0.035) 1px,transparent 1px);background-size:56px 56px;pointer-events:none"></div>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:84px 32px 64px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#9AA0A8">CONTACT · FREE SITE VISIT</div>
+      <h1 style="margin:26px 0 0;font-size:64px;line-height:1;letter-spacing:-0.035em;font-weight:600;max-width:20ch">Tell us about the flat.</h1>
+      <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#B0B5BC;max-width:54ch">Send a few details and you'll have an itemised quote within 24 hours. For anything urgent, calling is faster than the form.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(245,243,239,0.14);border:1px solid rgba(245,243,239,0.14);margin-top:48px">
+        <a class="p90" href="tel:+917798862721" style="background:#101215;padding:28px;text-decoration:none;color:#F5F3EF;display:block">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8A9098">CALL</div>
+          <div style="font-size:24px;font-weight:600;margin-top:12px;letter-spacing:-0.02em">+91 77988 62721</div>
+          <div style="font-size:14px;color:#B0B5BC;margin-top:6px">Mon–Sat, 9:00–19:00</div>
+        </a>
+        <a class="p91" href="https://wa.me/917798862721?text=Hi%20Vijay%2C%20I'd%20like%20a%20quote%20for%20electrical%20work." style="background:#101215;padding:28px;text-decoration:none;color:#F5F3EF;display:block">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8A9098">WHATSAPP</div>
+          <div style="font-size:24px;font-weight:600;margin-top:12px;letter-spacing:-0.02em">Send photos directly</div>
+          <div style="font-size:14px;color:#B0B5BC;margin-top:6px">Floor plan or site photos welcome</div>
+        </a>
+        <a class="p92" href="mailto:info@aaielectrical.in" style="background:#101215;padding:28px;text-decoration:none;color:#F5F3EF;display:block">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8A9098">EMAIL</div>
+          <div style="font-size:24px;font-weight:600;margin-top:12px;letter-spacing:-0.02em">info@aaielectrical.in</div>
+          <div style="font-size:14px;color:#B0B5BC;margin-top:6px">Replies within one working day</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F5F3EF;color:#16181C">
+    <div style="max-width:1240px;margin:0 auto;padding:88px 32px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:72px;align-items:start">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#8C8578">QUOTE REQUEST</div>
+        <h2 style="margin:16px 0 32px;font-size:38px;font-weight:600;letter-spacing:-0.03em">Enough detail to price it properly</h2>
+
+        <div id="confirm" style="display:none">
+          <div style="border:1px solid #C6602B;background:#fff;padding:36px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#C6602B">REQUEST READY</div>
+            <div style="font-size:26px;font-weight:600;margin-top:14px;letter-spacing:-0.02em">Thanks — details captured.</div>
+            <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#55524B;max-width:52ch">This preview doesn't send mail yet. Tap below to open the same details in WhatsApp, or call directly and we'll take it from there.</p>
+            <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">
+              <a class="p93" id="waLink" href="#" style="background:#C6602B;color:#fff;font-size:15px;font-weight:600;padding:15px 24px;border-radius:2px;text-decoration:none">Send on WhatsApp</a>
+              <button class="p94" type="button" onclick="resetForm()" style="border:1px solid #C9C4B8;background:transparent;color:#16181C;font-size:15px;font-weight:500;padding:15px 24px;border-radius:2px;cursor:pointer">Edit details</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="formwrap">
+          <form onsubmit="return handleSubmit(event)" style="display:grid;gap:22px">
+            <div style="display:grid;gap:10px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">SERVICE NEEDED</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" data-service="Electrical wiring" onclick="pickService(this)" class="chip on">Electrical wiring</button>
+                <button type="button" data-service="Smart automation" onclick="pickService(this)" class="chip">Smart automation</button>
+                <button type="button" data-service="Both" onclick="pickService(this)" class="chip">Both</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px">
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">YOUR NAME</span>
+                <input class="p95" type="text" id="f_name" placeholder="Full name" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none" />
+              </label>
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">PHONE NUMBER</span>
+                <input class="p96" type="tel" id="f_phone" placeholder="10-digit mobile" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none" />
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px">
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">EMAIL <span style="color:#A9A49A">· OPTIONAL</span></span>
+                <input class="p97" type="email" id="f_email" placeholder="you@example.com" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none" />
+              </label>
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">LOCATION OR SOCIETY NAME</span>
+                <input class="p98" type="text" id="f_location" placeholder="e.g. Ghodbunder Road, Thane" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none" />
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px">
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">FLAT CONFIGURATION</span>
+                <select class="p99" id="f_config" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none">
+                  <option value="">—</option>
+                  <option value="1RK">1RK</option>
+                  <option value="1BHK">1BHK</option>
+                  <option value="2BHK">2BHK</option>
+                  <option value="3BHK">3BHK</option>
+                  <option value="4BHK">4BHK</option>
+                  <option value="Villa / bungalow">Villa / bungalow</option>
+                  <option value="Commercial / other">Commercial / other</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">APPROX. AREA (SQ FT)</span>
+                <input class="p100" type="number" min="100" step="50" id="f_area" placeholder="e.g. 950" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none" />
+              </label>
+              <label style="display:grid;gap:8px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">PROJECT STAGE</span>
+                <select class="p101" id="f_stage" style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none">
+                  <option value="">—</option>
+                  <option value="Under construction">Under construction</option>
+                  <option value="Possession received">Possession received</option>
+                  <option value="Interiors ongoing">Interiors ongoing</option>
+                  <option value="Renovation">Renovation</option>
+                  <option value="Rewiring old flat">Rewiring old flat</option>
+                  <option value="Automation retrofit">Automation retrofit</option>
+                </select>
+              </label>
+            </div>
+            <label style="display:grid;gap:8px">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">ANYTHING ELSE WE SHOULD KNOW</span>
+              <textarea class="p102" rows="4" id="f_notes" placeholder="Timeline, false ceiling, inverter or stabiliser needs, existing DB condition." style="background:#fff;border:1px solid #D8D4CB;padding:14px 16px;font-size:16px;color:#16181C;border-radius:2px;outline:none;resize:vertical"></textarea>
+            </label>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid #D8D4CB;padding:16px 18px;max-width:340px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <button type="button" onclick="toggleVerify()" aria-label="Verify you are human" id="verifyBox" class="vbox"></button>
+                <span id="verifyLabel" style="font-size:14px;color:#2A2A28">I'm not a robot</span>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#A9A49A">TURNSTILE</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+              <button type="submit" id="submitBtn" class="submitBtn">Request a quote</button>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8C8578"><span id="hint">COMPLETE THE SPAM CHECK TO SEND</span></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside style="display:grid;gap:24px">
+        <div style="border:1px solid #D8D4CB;background:#fff;padding:28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">WHAT HAPPENS NEXT</div>
+          <div style="display:grid;gap:0;margin-top:16px">
+            <div style="display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-top:1px solid #E2DED5"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">DAY 0</span><span style="font-size:15px;color:#2A2A28">Call back to confirm scope and fix a visit slot</span></div>
+            <div style="display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-top:1px solid #E2DED5"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">DAY 1</span><span style="font-size:15px;color:#2A2A28">Free site visit — measurements and load check</span></div>
+            <div style="display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-top:1px solid #E2DED5"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">DAY 2</span><span style="font-size:15px;color:#2A2A28">Itemised quote and circuit layout by email</span></div>
+          </div>
+        </div>
+        <div style="border:1px solid #D8D4CB;background:#fff;padding:28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">HELPFUL TO SHARE</div>
+          <ul style="list-style:none;margin:16px 0 0;padding:0">
+            <li style="display:flex;gap:12px;padding:11px 0;border-top:1px solid #E2DED5;font-size:15px;color:#2A2A28"><span style="color:#C6602B">—</span>Floor plan, even a builder's PDF</li>
+            <li style="display:flex;gap:12px;padding:11px 0;border-top:1px solid #E2DED5;font-size:15px;color:#2A2A28"><span style="color:#C6602B">—</span>Photos of the existing DB, if rewiring</li>
+            <li style="display:flex;gap:12px;padding:11px 0;border-top:1px solid #E2DED5;font-size:15px;color:#2A2A28"><span style="color:#C6602B">—</span>Sanctioned load from your bill</li>
+            <li style="display:flex;gap:12px;padding:11px 0;border-top:1px solid #E2DED5;font-size:15px;color:#2A2A28"><span style="color:#C6602B">—</span>When possession or interior work starts</li>
+          </ul>
+        </div>
+        <div style="border:1px solid #D8D4CB;background:#16181C;color:#F5F3EF;padding:28px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8A9098">EMERGENCY</div>
+          <div style="font-size:20px;font-weight:600;margin-top:12px;letter-spacing:-0.015em">Tripping board or burning smell?</div>
+          <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#B0B5BC">Switch off the main and call. Emergency callouts in Thane and Mumbai are attended on request outside working hours.</p>
+          <a class="p103" href="tel:+917798862721" style="display:inline-block;margin-top:18px;background:#C6602B;color:#fff;font-size:15px;font-weight:600;padding:13px 20px;border-radius:2px;text-decoration:none">Call +91 77988 62721</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  
+<div style="font-family:Archivo,system-ui,sans-serif">
+
+  <footer style="background:#101215;color:#F5F3EF">
+    <div style="max-width:1240px;margin:0 auto;padding:72px 32px 36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:48px">
+      <div>
+        <div style="font-size:17px;font-weight:700;letter-spacing:0.12em">AAI ELECTRICAL</div>
+        <div style="margin-top:18px;display:grid;gap:8px;font-size:15px;color:#B0B5BC">
+          <a href="tel:+917798862721" style="color:#F5F3EF;text-decoration:none">+91 77988 62721</a>
+          <a href="mailto:info@aaielectrical.in" style="color:#F5F3EF;text-decoration:none">info@aaielectrical.in</a>
+          <span>Mon–Sat, 9:00–19:00</span>
+          <span style="color:#7E848E">Emergency callouts on request</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#7E848E">SERVICES</div>
+        <div style="margin-top:16px;display:grid;gap:10px;font-size:15px">
+          <a class="p104" href="electrical.html" style="color:#B0B5BC;text-decoration:none">Electrical wiring</a>
+          <a class="p105" href="automation.html" style="color:#B0B5BC;text-decoration:none">Smart automation</a>
+          <a class="p106" href="portfolio.html" style="color:#B0B5BC;text-decoration:none">Portfolio</a>
+          <a class="p107" href="about.html" style="color:#B0B5BC;text-decoration:none">About</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#7E848E">SERVICE AREAS</div>
+        <div style="margin-top:16px;display:grid;gap:10px;font-size:15px;color:#B0B5BC">
+          <span>Mumbai</span><span>Thane</span><span>Navi Mumbai</span><span>Kalyan-Dombivli</span><span>Mira-Bhayandar</span><span>Pune</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#7E848E">LICENCE</div>
+        <div style="margin-top:16px;font-size:15px;color:#B0B5BC;line-height:1.6">Licensed Electrical Contractor, Govt. of Maharashtra<br /><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#F5F3EF">Lic. No. MH/EC/XXXXXX</span></div>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:24px 32px 116px;border-top:1px solid rgba(245,243,239,0.1);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#7E848E">
+      <span>© 2026 AAI ELECTRICAL CONTRACTOR</span>
+      <span>THANE, MAHARASHTRA</span>
+    </div>
+  </footer>
+
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(16,18,21,0.95);backdrop-filter:blur(12px);border-top:1px solid rgba(245,243,239,0.14);padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:14px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#9AA0A8">FREE SITE VISIT · THANE &amp; MUMBAI</span>
+    <a class="p108" href="tel:+917798862721" style="background:#C6602B;color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:2px;text-decoration:none">Call now</a>
+    <a class="p109" href="https://wa.me/917798862721" style="border:1px solid rgba(245,243,239,0.28);color:#F5F3EF;font-size:14px;font-weight:500;padding:10px 18px;border-radius:2px;text-decoration:none">WhatsApp</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+let service='Electrical wiring',verified=false;
+function pickService(btn){service=btn.dataset.service;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===btn));}
+function toggleVerify(){verified=!verified;const b=document.getElementById('verifyBox');b.classList.toggle('on',verified);b.textContent=verified?'\u2713':'';document.getElementById('verifyLabel').textContent=verified?"Verified — you're human":"I'm not a robot";refresh();}
+function val(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function ready(){return Boolean(val('f_name')&&val('f_phone')&&verified);}
+function refresh(){document.getElementById('submitBtn').classList.toggle('on',ready());document.getElementById('hint').textContent=!verified?'COMPLETE THE SPAM CHECK TO SEND':ready()?'QUOTE WITHIN 24 HOURS':'NAME AND PHONE ARE ENOUGH TO START';}
+function handleSubmit(e){e.preventDefault();if(!ready())return false;
+ const l=["Hi Vijay, I'd like a quote.","Service: "+service,"Name: "+val('f_name'),"Phone: "+val('f_phone')];
+ if(val('f_email'))l.push('Email: '+val('f_email'));
+ if(val('f_location'))l.push('Location: '+val('f_location'));
+ if(val('f_config'))l.push('Configuration: '+val('f_config'));
+ if(val('f_area'))l.push('Area: '+val('f_area')+' sq ft');
+ if(val('f_stage'))l.push('Stage: '+val('f_stage'));
+ if(val('f_notes'))l.push('Notes: '+val('f_notes'));
+ document.getElementById('waLink').href='https://wa.me/917798862721?text='+encodeURIComponent(l.join('\n'));
+ document.getElementById('formwrap').style.display='none';document.getElementById('confirm').style.display='block';
+ window.scrollTo({top:document.getElementById('confirm').getBoundingClientRect().top+window.scrollY-140,behavior:'smooth'});return false;}
+function resetForm(){document.getElementById('confirm').style.display='none';document.getElementById('formwrap').style.display='block';}
+document.addEventListener('input',refresh);document.addEventListener('change',refresh);
+</script>
+</body>
+</html>

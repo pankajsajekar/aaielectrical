@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#101215" />
+<title>About · AAI Electrical Contractor</title>
+<meta name="description" content="Licensed electrical contractor serving Mumbai, Thane, Navi Mumbai and Pune. Concealed wiring, DB panels, earthing and custom smart-home automation." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101215;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+a{color:#C6602B;text-decoration:none}
+a:hover{color:#E2853F}
+::selection{background:#C6602B;color:#fff}
+input,select,textarea{font-family:Archivo,system-ui,sans-serif;max-width:100%}
+input::placeholder,textarea::placeholder{color:#9A968C}
+#rail{-ms-overflow-style:none}
+#rail::-webkit-scrollbar{display:none}
+.slot{width:100%;height:100%;min-height:110px;border:1px dashed rgba(140,133,120,0.55);background:rgba(140,133,120,0.08);display:flex;align-items:center;justify-content:center;padding:14px;text-align:center}
+.slot span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8C8578;max-width:24ch;line-height:1.5}
+.chip{border:1px solid #D8D4CB;background:#fff;color:#16181C;font-size:15px;font-weight:500;padding:12px 18px;border-radius:2px;cursor:pointer}
+.chip.on{border-color:#C6602B;background:#C6602B;color:#fff}
+.vbox{width:22px;height:22px;border:1px solid #C3BDB2;background:#fff;color:#fff;border-radius:2px;cursor:pointer;font-size:13px;line-height:1;padding:0}
+.vbox.on{border-color:#C6602B;background:#C6602B}
+.submitBtn{background:#C3BDB2;color:#fff;font-size:16px;font-weight:600;padding:17px 30px;border:0;border-radius:2px;cursor:not-allowed}
+.submitBtn.on{background:#C6602B;cursor:pointer}
+.submitBtn.on:hover{background:#E2853F}
+img{max-width:100%}
+@media (max-width:860px){
+  header nav a:not(:last-child){display:none}
+  h1{font-size:40px !important;line-height:1.05 !important}
+  h2{font-size:28px !important}
+  h3{font-size:26px !important}
+}
+.p1:hover{color:#F5F3EF !important}
+.p2:hover{color:#F5F3EF !important}
+.p3:hover{color:#F5F3EF !important}
+.p4:hover{color:#F5F3EF !important}
+.p5:hover{color:#F5F3EF !important}
+.p6:hover{color:#F5F3EF !important}
+.p7:hover{background:#E2853F !important;color:#fff !important}
+.p8:hover{background:#E2853F !important;color:#fff !important}
+.p9:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p10:hover{color:#C6602B !important}
+.p11:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p12:hover{background:#E2853F !important;color:#fff !important}
+.p13:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p14:hover{border-color:#16181C !important;color:#16181C !important}
+.p15:hover{border-color:#16181C !important;background:#E4DFD4 !important}
+.p16:hover{border-color:#16181C !important;background:#E4DFD4 !important}
+.p17:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p18:hover{background:#F5F3EF !important;color:#16181C !important}
+.p19:hover{border-color:#fff !important;background:rgba(255,255,255,0.12) !important;color:#fff !important}
+.p20:hover{color:#F5F3EF !important}
+.p21:hover{color:#F5F3EF !important}
+.p22:hover{color:#F5F3EF !important}
+.p23:hover{color:#F5F3EF !important}
+.p24:hover{background:#E2853F !important;color:#fff !important}
+.p25:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p26:hover{color:#F5F3EF !important}
+.p27:hover{color:#F5F3EF !important}
+.p28:hover{color:#F5F3EF !important}
+.p29:hover{color:#F5F3EF !important}
+.p30:hover{color:#F5F3EF !important}
+.p31:hover{color:#F5F3EF !important}
+.p32:hover{background:#E2853F !important;color:#fff !important}
+.p33:hover{color:#F5F3EF !important}
+.p34:hover{color:#F5F3EF !important}
+.p35:hover{color:#F5F3EF !important}
+.p36:hover{color:#F5F3EF !important}
+.p37:hover{background:#E2853F !important;color:#fff !important}
+.p38:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p39:hover{color:#F5F3EF !important}
+.p40:hover{color:#F5F3EF !important}
+.p41:hover{color:#F5F3EF !important}
+.p42:hover{color:#F5F3EF !important}
+.p43:hover{color:#F5F3EF !important}
+.p44:hover{color:#F5F3EF !important}
+.p45:hover{background:#E2853F !important;color:#fff !important}
+.p46:hover{background:#E2853F !important;color:#fff !important}
+.p47:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p48:hover{color:#F5F3EF !important}
+.p49:hover{color:#F5F3EF !important}
+.p50:hover{color:#F5F3EF !important}
+.p51:hover{color:#F5F3EF !important}
+.p52:hover{background:#E2853F !important;color:#fff !important}
+.p53:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p54:hover{color:#F5F3EF !important}
+.p55:hover{color:#F5F3EF !important}
+.p56:hover{color:#F5F3EF !important}
+.p57:hover{color:#F5F3EF !important}
+.p58:hover{color:#F5F3EF !important}
+.p59:hover{color:#F5F3EF !important}
+.p60:hover{background:#E2853F !important;color:#fff !important}
+.p61:hover{background:#E2853F !important;color:#fff !important}
+.p62:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p63:hover{color:#F5F3EF !important}
+.p64:hover{color:#F5F3EF !important}
+.p65:hover{color:#F5F3EF !important}
+.p66:hover{color:#F5F3EF !important}
+.p67:hover{background:#E2853F !important;color:#fff !important}
+.p68:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p69:hover{color:#F5F3EF !important}
+.p70:hover{color:#F5F3EF !important}
+.p71:hover{color:#F5F3EF !important}
+.p72:hover{color:#F5F3EF !important}
+.p73:hover{color:#F5F3EF !important}
+.p74:hover{color:#F5F3EF !important}
+.p75:hover{background:#E2853F !important;color:#fff !important}
+.p76:hover{background:#2C2F35 !important;color:#F5F3EF !important}
+.p77:hover{color:#F5F3EF !important}
+.p78:hover{color:#F5F3EF !important}
+.p79:hover{color:#F5F3EF !important}
+.p80:hover{color:#F5F3EF !important}
+.p81:hover{background:#E2853F !important;color:#fff !important}
+.p82:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}
+.p83:hover{color:#F5F3EF !important}
+.p84:hover{color:#F5F3EF !important}
+.p85:hover{color:#F5F3EF !important}
+.p86:hover{color:#F5F3EF !important}
+.p87:hover{color:#F5F3EF !important}
+.p88:hover{color:#F5F3EF !important}
+.p89:hover{background:#E2853F !important;color:#fff !important}
+.p90:hover{background:#171A1E !important;color:#F5F3EF !important}
+.p91:hover{background:#171A1E !important;color:#F5F3EF !important}
+.p92:hover{background:#171A1E !important;color:#F5F3EF !important}
+.p93:hover{background:#E2853F !important;color:#fff !important}
+.p94:hover{border-color:#16181C !important}
+.p95:focus{border-color:#C6602B !important}
+.p96:focus{border-color:#C6602B !important}
+.p97:focus{border-color:#C6602B !important}
+.p98:focus{border-color:#C6602B !important}
+.p99:focus{border-color:#C6602B !important}
+.p100:focus{border-color:#C6602B !important}
+.p101:focus{border-color:#C6602B !important}
+.p102:focus{border-color:#C6602B !important}
+.p103:hover{background:#E2853F !important;color:#fff !important}
+.p104:hover{color:#F5F3EF !important}
+.p105:hover{color:#F5F3EF !important}
+.p106:hover{color:#F5F3EF !important}
+.p107:hover{color:#F5F3EF !important}
+.p108:hover{background:#E2853F !important;color:#fff !important}
+.p109:hover{border-color:#F5F3EF !important;color:#F5F3EF !important}</style>
+</head>
+<body>
+
+
+<div style="background:#101215;color:#F5F3EF;padding-top:74px">
+  
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(16,18,21,0.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,243,239,0.1);font-family:Archivo,system-ui,sans-serif">
+  <div style="max-width:1240px;margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="index.html" style="display:flex;align-items:baseline;gap:10px;color:#F5F3EF;text-decoration:none">
+      <span style="font-size:17px;font-weight:700;letter-spacing:0.12em">AAI ELECTRICAL</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#7E848E">MH/EC/XXXXXX</span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:28px">
+      <a class="p26" href="index.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Home</a>
+      <a class="p27" href="about.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">About</a>
+      <a class="p28" href="electrical.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Electrical</a>
+      <a class="p29" href="automation.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Automation</a>
+      <a class="p30" href="portfolio.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Portfolio</a>
+      <a class="p31" href="contact.html" style="font-size:14px;color:#B9BDC4;text-decoration:none">Contact</a>
+      <a class="p32" href="contact.html" style="display:flex;align-items:center;gap:8px;background:#C6602B;color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:2px;text-decoration:none">Get a quote
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:0.75">24 HR</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+
+  <section style="position:relative;border-bottom:1px solid rgba(245,243,239,0.1);overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(245,243,239,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,243,239,0.035) 1px,transparent 1px);background-size:56px 56px;pointer-events:none"></div>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:84px 32px 72px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:64px;align-items:center">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#9AA0A8">ABOUT · VIJAY, PROPRIETOR</div>
+        <h1 style="margin:26px 0 0;font-size:62px;line-height:1.02;letter-spacing:-0.035em;font-weight:600;max-width:18ch">One engineer, start to handover.</h1>
+        <p style="margin:24px 0 0;font-size:19px;line-height:1.6;color:#B0B5BC;max-width:52ch">AAI Electrical is a licensed single-proprietor contracting practice. The person who draws your circuit layout is the person who pulls the cable, dresses the board and hands over the schedule.</p>
+      </div>
+      <div style="height:460px"><div class="slot" style=""><span>Portrait on site, with DB or drawings</span></div></div>
+    </div>
+  </section>
+
+  <section style="background:#F5F3EF;color:#16181C">
+    <div style="max-width:1240px;margin:0 auto;padding:96px 32px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#8C8578;padding-bottom:22px;border-bottom:1px solid #D8D4CB;margin-bottom:40px">BACKGROUND</div>
+      <div>
+        <p style="margin:0;font-size:22px;line-height:1.55;letter-spacing:-0.015em;max-width:60ch">Most flats are wired by whoever the builder had available that week. There is no drawing, no load calculation, and no record of which MCB feeds which room.</p>
+        <p style="margin:22px 0 0;font-size:17px;line-height:1.7;color:#4A4844;max-width:60ch">That is the gap this practice closes. Measure the load, draw the circuits, agree the layout, then install to it — nothing decided by guesswork on the wall.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#D8D4CB;border:1px solid #D8D4CB;margin-top:36px">
+          <div style="background:#fff;padding:26px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">INSTEAD OF NO DRAWING</div>
+            <div style="font-size:18px;font-weight:600;margin-top:10px;letter-spacing:-0.01em">A circuit layout you approve</div>
+            <p style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#55524B">Drawn before a wall is opened, walked through room by room, and installed exactly as agreed.</p>
+          </div>
+          <div style="background:#fff;padding:26px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">INSTEAD OF GUESSED LOADS</div>
+            <div style="font-size:18px;font-weight:600;margin-top:10px;letter-spacing:-0.01em">A load sheet per circuit</div>
+            <p style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#55524B">Every circuit sized to what will actually run on it — AC, geyser, kitchen, inverter backup.</p>
+          </div>
+          <div style="background:#fff;padding:26px">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#8C8578">INSTEAD OF NO RECORD</div>
+            <div style="font-size:18px;font-weight:600;margin-top:10px;letter-spacing:-0.01em">A labelled board schedule</div>
+            <p style="margin:8px 0 0;font-size:15px;line-height:1.55;color:#55524B">Printed inside the DB door, so any electrician after us knows which MCB feeds which room.</p>
+          </div>
+        </div>
+        <p style="margin:28px 0 0;font-size:17px;line-height:1.7;color:#4A4844;max-width:60ch">Four years on site, 25-plus flats and villas wired end to end — with automation designed into the first fix, not bolted on afterwards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F5F3EF;color:#16181C;border-top:1px solid #E2DED5">
+    <div style="max-width:1240px;margin:0 auto;padding:96px 32px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#8C8578">HOW WE WORK</div>
+      <h2 style="margin:16px 0 44px;font-size:46px;font-weight:600;letter-spacing:-0.03em">Four commitments</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:#D8D4CB;border:1px solid #D8D4CB">
+        <div style="background:#fff;padding:34px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">01</div><h3 style="margin:14px 0 0;font-size:22px;font-weight:600;letter-spacing:-0.015em">Nothing is subcontracted</h3><p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:#55524B;max-width:46ch">The same hands are on your job from the first visit to the final test. Helpers assist; they don't decide.</p></div>
+        <div style="background:#fff;padding:34px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">02</div><h3 style="margin:14px 0 0;font-size:22px;font-weight:600;letter-spacing:-0.015em">The quote is the price</h3><p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:#55524B;max-width:46ch">Itemised per point and per fitting. Additions are approved in writing before they're installed.</p></div>
+        <div style="background:#fff;padding:34px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">03</div><h3 style="margin:14px 0 0;font-size:22px;font-weight:600;letter-spacing:-0.015em">You get the documentation</h3><p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:#55524B;max-width:46ch">Circuit layout, load sheet and a labelled schedule inside the board — so the next electrician isn't guessing.</p></div>
+        <div style="background:#fff;padding:34px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#C6602B">04</div><h3 style="margin:14px 0 0;font-size:22px;font-weight:600;letter-spacing:-0.015em">Safety isn't an upgrade</h3><p style="margin:10px 0 0;font-size:16px;line-height:1.6;color:#55524B;max-width:46ch">Proper earthing, RCCB on wet areas and double-pole MCBs are standard on every job, not line items to remove.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#101215;color:#F5F3EF">
+    <div style="max-width:1240px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:64px;align-items:start">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#8A9098">CREDENTIALS</div>
+        <h2 style="margin:16px 0 0;font-size:44px;font-weight:600;letter-spacing:-0.03em;max-width:16ch">Qualified, licensed, accountable.</h2>
+        <p style="margin:20px 0 0;font-size:16px;line-height:1.65;color:#B0B5BC;max-width:40ch">Licence and qualification documents are shared with the quote, and originals can be verified at the site visit.</p>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:24px;padding:26px 0;border-top:1px solid rgba(245,243,239,0.14)">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A9098">DEGREE</div>
+          <div><div style="font-size:20px;font-weight:600">BE Electrical Engineering</div><div style="font-size:15px;color:#B0B5BC;margin-top:5px">University · 20XX</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:24px;padding:26px 0;border-top:1px solid rgba(245,243,239,0.14)">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A9098">DIPLOMA</div>
+          <div><div style="font-size:20px;font-weight:600">PG Diploma, IoT and Embedded Systems</div><div style="font-size:15px;color:#B0B5BC;margin-top:5px">CDAC · 20XX</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:24px;padding:26px 0;border-top:1px solid rgba(245,243,239,0.14);border-bottom:1px solid rgba(245,243,239,0.14)">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A9098">LICENCE</div>
+          <div><div style="font-size:20px;font-weight:600">Licensed Electrical Contractor</div><div style="font-size:15px;color:#B0B5BC;margin-top:5px">Govt. of Maharashtra · Lic. No. MH/EC/XXXXXX</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F5F3EF;color:#16181C">
+    <div style="max-width:1240px;margin:0 auto;padding:96px 32px">
+      <div style="display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#8C8578">WHERE WE WORK</div>
+          <h2 style="margin:16px 0 0;font-size:40px;font-weight:600;letter-spacing:-0.03em;max-width:16ch">Based in Thane, working across MMR and Pune.</h2>
+          <p style="margin:20px 0 0;font-size:16px;line-height:1.65;color:#55524B;max-width:40ch">Site visits are free within the Mumbai Metropolitan Region. Pune jobs are scheduled in blocks, so plan a little further ahead.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#D8D4CB;border:1px solid #D8D4CB">
+          <div style="background:#fff;padding:24px"><div style="font-size:17px;font-weight:600">Mumbai</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8C8578;margin-top:6px">FREE VISIT</div></div>
+          <div style="background:#fff;padding:24px"><div style="font-size:17px;font-weight:600">Thane</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8C8578;margin-top:6px">BASE · SAME DAY</div></div>
+          <div style="background:#fff;padding:24px"><div style="font-size:17px;font-weight:600">Navi Mumbai</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8C8578;margin-top:6px">FREE VISIT</div></div>
+          <div style="background:#fff;padding:24px"><div style="font-size:17px;font-weight:600">Kalyan-Dombivli</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8C8578;margin-top:6px">FREE VISIT</div></div>
+          <div style="background:#fff;padding:24px"><div style="font-size:17px;font-weight:600">Mira-Bhayandar</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8C8578;margin-top:6px">FREE VISIT</div></div>
+          <div style="background:#fff;padding:24px"><div style="font-size:17px;font-weight:600">Pune</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8C8578;margin-top:6px">SCHEDULED BLOCKS</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<div style="font-family:Archivo,system-ui,sans-serif">
+
+  <footer style="background:#101215;color:#F5F3EF">
+    <div style="max-width:1240px;margin:0 auto;padding:72px 32px 36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:48px">
+      <div>
+        <div style="font-size:17px;font-weight:700;letter-spacing:0.12em">AAI ELECTRICAL</div>
+        <div style="margin-top:18px;display:grid;gap:8px;font-size:15px;color:#B0B5BC">
+          <a href="tel:+917798862721" style="color:#F5F3EF;text-decoration:none">+91 77988 62721</a>
+          <a href="mailto:info@aaielectrical.in" style="color:#F5F3EF;text-decoration:none">info@aaielectrical.in</a>
+          <span>Mon–Sat, 9:00–19:00</span>
+          <span style="color:#7E848E">Emergency callouts on request</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#7E848E">SERVICES</div>
+        <div style="margin-top:16px;display:grid;gap:10px;font-size:15px">
+          <a class="p33" href="electrical.html" style="color:#B0B5BC;text-decoration:none">Electrical wiring</a>
+          <a class="p34" href="automation.html" style="color:#B0B5BC;text-decoration:none">Smart automation</a>
+          <a class="p35" href="portfolio.html" style="color:#B0B5BC;text-decoration:none">Portfolio</a>
+          <a class="p36" href="about.html" style="color:#B0B5BC;text-decoration:none">About</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#7E848E">SERVICE AREAS</div>
+        <div style="margin-top:16px;display:grid;gap:10px;font-size:15px;color:#B0B5BC">
+          <span>Mumbai</span><span>Thane</span><span>Navi Mumbai</span><span>Kalyan-Dombivli</span><span>Mira-Bhayandar</span><span>Pune</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#7E848E">LICENCE</div>
+        <div style="margin-top:16px;font-size:15px;color:#B0B5BC;line-height:1.6">Licensed Electrical Contractor, Govt. of Maharashtra<br /><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#F5F3EF">Lic. No. MH/EC/XXXXXX</span></div>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;padding:24px 32px 116px;border-top:1px solid rgba(245,243,239,0.1);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#7E848E">
+      <span>© 2026 AAI ELECTRICAL CONTRACTOR</span>
+      <span>THANE, MAHARASHTRA</span>
+    </div>
+  </footer>
+
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(16,18,21,0.95);backdrop-filter:blur(12px);border-top:1px solid rgba(245,243,239,0.14);padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:14px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#9AA0A8">FREE SITE VISIT · THANE &amp; MUMBAI</span>
+    <a class="p37" href="tel:+917798862721" style="background:#C6602B;color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:2px;text-decoration:none">Call now</a>
+    <a class="p38" href="https://wa.me/917798862721" style="border:1px solid rgba(245,243,239,0.28);color:#F5F3EF;font-size:14px;font-weight:500;padding:10px 18px;border-radius:2px;text-decoration:none">WhatsApp</a>
+  </div>
+</div>
+
+</div>
+
+
+</body>
+</html>

@@ -1,82 +1,110 @@
 {
   "meta": {
     "title": "Licensed Electrical Contractor in Mumbai & Pune",
-    "description": "Licensed electrical contractor serving Mumbai, Thane, Navi Mumbai, and Pune. Concealed wiring, DB panels, earthing, and custom smart-home automation. BE Electrical, CDAC IoT. Free site visit."
+    "description": "Licensed electrical contractor serving Mumbai, Thane, Navi Mumbai and Pune. Concealed wiring, DB panels, earthing and custom smart-home automation."
   },
   "hero": {
-    "eyebrow": "LICENSED CONTRACTOR · MUMBAI · THANE",
+    "eyebrow": "LICENSED CONTRACTOR · MUMBAI · THANE · PUNE",
     "h1": "Electrical work, engineered properly.",
-    "intro": "Concealed wiring, distribution boards, and custom smart-home automation for flats and villas across Mumbai, Thane, and Pune. Designed and installed by a qualified electrical engineer, not subcontracted out.",
+    "intro": "Concealed wiring, distribution boards, and custom smart-home automation for flats and villas. Designed and installed by a qualified electrical engineer — never subcontracted out.",
     "primaryCta": { "label": "Get a free quote", "href": "/contact" },
     "secondaryCta": { "label": "View our work", "href": "/portfolio" },
-    "stats": [
-      { "value": "25+", "label": "Flats wired" },
-      { "value": "4 yrs", "label": "Experience" },
-      { "value": "24 hr", "label": "Quote turnaround" },
-      { "value": "ISI", "label": "Rated materials only" }
-    ]
+    "figLabel": "FIG. 01",
+    "figCaption": "12-way DB · single-line diagram",
+    "imageAlt": "Single-line diagram of a 12-way distribution board"
   },
-  "serviceSplit": [
-    {
-      "index": "01 / CONTRACTING",
-      "title": "Electrical wiring",
-      "description": "Full residential wiring from layout to final testing.",
-      "items": [
-        "Residential wiring, 1RK to 4BHK",
-        "Concealed piping and circuit layouts",
-        "DB dressing and MCB / RCCB installation",
-        "Earthing and stabiliser wiring"
-      ],
-      "link": { "label": "Electrical contracting", "href": "/electrical" }
-    },
-    {
-      "index": "02 / AUTOMATION",
-      "title": "Smart home systems",
-      "description": "Custom-built controllers, not off-the-shelf kits.",
-      "items": [
-        "Custom smart controllers",
-        "RGB and LED scene lighting",
-        "Motion and ambient sensor integration",
-        "Modbus, RS485, Wi-Fi, WebSockets"
-      ],
-      "link": { "label": "Smart automation", "href": "/automation" }
-    }
+  "stats": [
+    { "value": "25+", "label": "FLATS WIRED" },
+    { "value": "4 yrs", "label": "ON SITE" },
+    { "value": "24 hr", "label": "QUOTE TURNAROUND" },
+    { "value": "ISI", "label": "RATED MATERIALS ONLY" }
   ],
-  "portfolioStrip": {
-    "eyebrow": "SELECTED WORK",
-    "title": "Recent projects",
-    "cta": { "label": "View full portfolio", "href": "/portfolio" }
-  },
-  "credentials": {
-    "eyebrow": "CREDENTIALS",
-    "title": "Qualified, licensed, and accountable.",
-    "items": [
-      { "title": "BE Electrical Engineering", "detail": "[University], 20XX" },
-      { "title": "PG Diploma, IoT and Embedded Systems", "detail": "CDAC, 20XX" },
-      { "title": "Licensed Electrical Contractor", "detail": "Govt. of Maharashtra, Lic. No. MH/EC/XXXXXX" }
-    ]
-  },
-  "testimonials": {
-    "eyebrow": "WHAT CLIENTS SAY",
-    "title": "In their words",
-    "items": [
+  "services": {
+    "eyebrow": "WHAT WE DO",
+    "h2": "Two disciplines, one engineer.",
+    "lead": "The wiring and the automation are designed together, so the controller is planned before the first conduit goes in.",
+    "cards": [
       {
-        "quote": "The wiring was finished on schedule and the DB panel is the cleanest I've seen in any flat in this building.",
-        "attribution": "R. Deshmukh · 2BHK, Ghodbunder Road, Thane"
+        "index": "01 / CONTRACTING",
+        "tag": "1RK–4BHK",
+        "slot": "Concealed conduit / point wiring photo",
+        "title": "Electrical wiring",
+        "desc": "Full residential wiring from layout drawing to final testing and handover — with a labelled circuit schedule you keep.",
+        "items": ["Wiring, layout to testing", "Concealed piping and circuits", "DB dressing, MCB and RCCB", "Chemical earthing, stabiliser"],
+        "link": { "label": "Electrical contracting", "href": "/electrical" },
+        "linkStyle": "dark"
       },
       {
-        "quote": "He drew up the circuit layout before starting, walked us through it, and stuck to it. No surprises, no extra charges at the end.",
-        "attribution": "S. Kulkarni · 3BHK, Vashi, Navi Mumbai"
-      },
-      {
-        "quote": "We wanted app-controlled lighting in the living room. He built the controller himself and it has run without a fault for over a year.",
-        "attribution": "A. Shaikh · Villa, Pune"
+        "index": "02 / AUTOMATION",
+        "tag": "BUILT IN-HOUSE",
+        "slot": "Controller board / scene lighting photo",
+        "title": "Smart home systems",
+        "desc": "Custom-built controllers and scene lighting — not off-the-shelf kits that stop getting updates a year later.",
+        "items": ["Custom controllers, app and switch", "RGB and LED scene lighting", "Motion and ambient sensors", "Modbus, RS485, Wi-Fi, WebSockets"],
+        "link": { "label": "Smart automation", "href": "/automation" },
+        "linkStyle": "copper"
       }
     ]
   },
+  "process": {
+    "eyebrow": "HOW A JOB RUNS",
+    "h2": "Four steps, no surprises.",
+    "note": "Itemised before work starts · nothing added without approval",
+    "steps": [
+      { "n": "STEP 01", "title": "Free site visit", "desc": "Measure up, check the supply." },
+      { "n": "STEP 02", "title": "Layout and quote", "desc": "Circuits drawn, priced in 24 hr." },
+      { "n": "STEP 03", "title": "Installation", "desc": "First fix to DB dressing." },
+      { "n": "STEP 04", "title": "Testing and handover", "desc": "Tested, schedule signed off." }
+    ]
+  },
+  "work": {
+    "eyebrow": "SELECTED WORK",
+    "h2": "Recent projects",
+    "cta": { "label": "View full portfolio →", "href": "/portfolio" },
+    "items": [
+      { "caption": "Concealed wiring — 3BHK, Thane", "tag": "WIRING" },
+      { "caption": "Circuit layout marking — new build", "tag": "LAYOUT" },
+      { "caption": "Conduit routing — kitchen circuits", "tag": "WIRING" },
+      { "caption": "DB dressing — 12-way panel", "tag": "PANEL" },
+      { "caption": "Panel labelling and schedule", "tag": "PANEL" },
+      { "caption": "RCCB — wet area circuits", "tag": "SAFETY" },
+      { "caption": "Chemical earthing pit — 2 m", "tag": "EARTHING" },
+      { "caption": "Scene lighting — villa, Pune", "tag": "AUTOMATION" }
+    ]
+  },
+  "credentials": {
+    "eyebrow": "CREDENTIALS",
+    "h2": "Qualified, licensed, accountable.",
+    "body": "Vijay designs and installs every job himself. The engineering degree and the IoT diploma are why the wiring and the automation come from one person instead of two trades that never speak.",
+    "rows": [
+      { "k": "DEGREE", "title": "BE Electrical Engineering", "sub": "University · 20XX" },
+      { "k": "DIPLOMA", "title": "PG Diploma, IoT and Embedded Systems", "sub": "CDAC · 20XX" },
+      { "k": "LICENCE", "title": "Licensed Electrical Contractor", "sub": "Govt. of Maharashtra · Lic. No. MH/EC/XXXXXX" }
+    ],
+    "meta": [
+      { "k": "WARRANTY", "v": "2 yrs on workmanship" },
+      { "k": "MATERIALS", "v": "ISI-rated, billed at cost" },
+      { "k": "DOCUMENTATION", "v": "Circuit schedule provided" }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "CLIENT WORDS · THANE · NAVI MUMBAI · PUNE",
+    "h2": "Handed over, still working.",
+    "items": [
+      { "cat": "01 · WIRING", "quote": "The wiring was finished on schedule and the DB panel is the cleanest I've seen in any flat in this building.", "name": "R. Deshmukh", "meta": "2BHK · GHODBUNDER ROAD, THANE" },
+      { "cat": "02 · QUOTING", "quote": "He drew up the circuit layout before starting, walked us through it, and stuck to it. No surprises, no extra charges at the end.", "name": "S. Kulkarni", "meta": "3BHK · VASHI, NAVI MUMBAI" },
+      { "cat": "03 · AUTOMATION", "quote": "We wanted app-controlled lighting in the living room. He built the controller himself and it has run without a fault for over a year.", "name": "A. Shaikh", "meta": "VILLA · PUNE" }
+    ],
+    "reference": {
+      "label": "REFERENCES",
+      "text": "Past clients are happy to take a call before you commit. Ask for a reference in your area.",
+      "cta": { "label": "Ask for a reference", "href": "/contact" }
+    }
+  },
   "cta": {
-    "line": "Planning a new flat or a renovation?",
-    "subline": "FREE SITE VISIT · QUOTE WITHIN 24 HOURS",
-    "button": { "label": "Request a quote", "href": "/contact" }
+    "eyebrow": "FREE SITE VISIT · QUOTE WITHIN 24 HOURS",
+    "h2": "Planning a new flat or a renovation?",
+    "callLabel": "Call now",
+    "waLabel": "Request on WhatsApp"
   }
 }

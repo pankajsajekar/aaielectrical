@@ -1,0 +1,11 @@
+---
+/**
+ * Slot — a dashed "photo pending" placeholder box with a mono label, matching
+ * the prototype. Used for image areas until the client supplies real photos.
+ */
+interface Props { label: string; class?: string }
+const { label, class: className = '' } = Astro.props;
+---
+<div class:list={['flex h-full min-h-[110px] items-center justify-center border border-dashed border-muted/50 bg-muted/[0.08] p-3.5 text-center', className]}>
+  <span class="mono max-w-[24ch] text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted">{label}</span>
+</div>

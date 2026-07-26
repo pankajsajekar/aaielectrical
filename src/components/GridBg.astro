@@ -1,0 +1,13 @@
+---
+/**
+ * GridBg — the faint 56px blueprint grid behind dark hero bands.
+ * Absolutely positioned; parent must be `relative`.
+ */
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<div
+  class:list={['pointer-events-none absolute inset-0', className]}
+  style="background-image:linear-gradient(rgba(245,243,239,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,243,239,0.035) 1px,transparent 1px);background-size:56px 56px"
+  aria-hidden="true"
+></div>
