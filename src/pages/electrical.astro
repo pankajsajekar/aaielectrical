@@ -4,8 +4,17 @@ import GridBg from '../components/GridBg.astro';
 import Slot from '../components/Slot.astro';
 import electrical from '../content/electrical.json';
 const { meta, hero, scope, jobs, materials, faq } = electrical;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: it.a },
+  })),
+};
 ---
-<BaseLayout title={meta.title} description={meta.description} canonicalPath="/electrical">
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/electrical" jsonLd={faqLd}>
   <!-- HERO -->
   <section class="relative overflow-hidden border-b border-paper/10">
     <GridBg />

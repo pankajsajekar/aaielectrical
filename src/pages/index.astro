@@ -11,18 +11,22 @@ const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.wh
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Electrician',
+  '@id': new URL('/#business', Astro.site).href,
   name: site.name,
-  telephone: site.phone,
-  areaServed: site.areas,
-  address: { '@type': 'PostalAddress', addressLocality: 'Thane', addressRegion: 'Maharashtra', addressCountry: 'IN' },
-  openingHours: 'Mo-Sa 09:00-19:00',
+  image: new URL('/og.png', Astro.site).href,
   url: Astro.site?.href,
+  telephone: site.phone,
+  email: site.email,
+  priceRange: '₹₹',
+  address: { '@type': 'PostalAddress', addressLocality: 'Thane', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  areaServed: site.areas,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
+  ],
 };
 ---
 
-<BaseLayout title={meta.title} description={meta.description} canonicalPath="/">
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
-
+<BaseLayout title={meta.title} description={meta.description} canonicalPath="/" jsonLd={jsonLd}>
   <!-- HERO -->
   <section class="relative overflow-hidden border-b border-paper/10">
     <GridBg />
