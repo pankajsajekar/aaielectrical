@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx}'],
+  content: ['./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx}', './src/content/**/*.json'],
   theme: {
     // Redesign radius is 2px everywhere (was 4px). Sharp, technical corners.
     borderRadius: {

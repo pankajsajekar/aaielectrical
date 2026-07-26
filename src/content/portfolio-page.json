@@ -54,7 +54,7 @@
       "tag": "D · 03 PLATES",
       "layout": "grid",
       "cols": "lg:grid-cols-3",
-      "h": "h-[260px] md:h-[300px]",
+      "h": "h-[340px] md:h-[440px]",
       "plates": [
         { "slot": "Custom controller in enclosure", "cap": "Custom controller — villa, Pune", "ref": "D.01" },
         { "slot": "RGB scene lighting, living room", "cap": "App-controlled scene lighting", "ref": "D.02" },
