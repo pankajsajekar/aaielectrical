@@ -2,66 +2,69 @@ import { useEffect, useRef, useState } from 'react';
 import content from '../content/contact.json';
 
 /**
- * ContactForm — the second permitted React island. One form with a service
- * toggle (Electrical / Automation) that reveals the relevant branch fields.
- * Copy comes from src/content/contact.json (no hardcoded user-facing text).
- *
- * Submits JSON to the /api/contact Pages Function. Client validation is a
- * convenience only — the function re-validates everything server-side.
- * On success the form is replaced by a confirmation + WhatsApp button (the v1
- * path for floorplans, since there is no file upload).
+ * ContactForm — the one React island. Matches the prototype's layout but keeps
+ * the real backend: it POSTs to the /api/contact Pages Function (Turnstile +
+ * Resend). On success it shows a confirmation with a WhatsApp hand-off button
+ * (details prefilled) so a floor plan/photos can follow. Turnstile renders when
+ * a site key is configured; otherwise a manual "I'm not a robot" check stands in
+ * for local preview.
  */
-type Service = 'electrical' | 'automation';
+const f = content.form;
+const inputCls = 'w-full rounded border border-line bg-card px-4 py-3.5 text-[16px] text-ink outline-none';
+const labelCls = 'mono text-[11px] tracking-[0.14em] text-muted';
+
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-const { labels, options, services, submit, submitting, success, error: errorCopy } = content;
-
-// Shared field shell — label above a `raised` input with a hairline border.
-const fieldClass =
-  'w-full rounded border border-rule bg-field px-3 py-2.5 type-body text-[15px] text-ink placeholder:text-ink-soft';
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="flex flex-col gap-2">
-      <span className="type-body text-sm font-medium text-ink">{label}</span>
-      {children}
-    </label>
-  );
-}
-
-export default function ContactForm({
-  sitekey,
-  whatsappHref,
-}: {
-  sitekey?: string;
-  whatsappHref: string;
-}) {
-  const [service, setService] = useState<Service>('electrical');
+export default function ContactForm({ sitekey, whatsapp }: { sitekey?: string; whatsapp: string }) {
+  const [service, setService] = useState<string>(f.services[0]);
   const [status, setStatus] = useState<Status>('idle');
+  const [verified, setVerified] = useState(false); // manual fallback (no sitekey)
+  const [token, setToken] = useState('');           // turnstile token
+  const [hasName, setHasName] = useState(false);
+  const [hasPhone, setHasPhone] = useState(false);
+  const [waHref, setWaHref] = useState('#');
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Pre-select the service from ?service= on the URL (set by the CTA bands).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get('service');
-    if (q === 'automation' || q === 'electrical') setService(q);
+    if (q === 'automation') setService('Smart automation');
+    else if (q === 'electrical') setService('Electrical wiring');
+    (window as unknown as Record<string, unknown>).onTurnstileToken = (t: string) => setToken(t);
+    (window as unknown as Record<string, unknown>).onTurnstileExpired = () => setToken('');
   }, []);
+
+  const humanOk = sitekey ? Boolean(token) : verified;
+  const ready = hasName && hasPhone && humanOk;
+  const hint = !humanOk ? f.hints.needVerify : ready ? f.hints.ready : f.hints.needFields;
+
+  function onFormInput() {
+    const el = formRef.current;
+    if (!el) return;
+    const fd = new FormData(el);
+    setHasName(Boolean((fd.get('name') || '').toString().trim()));
+    setHasPhone(Boolean((fd.get('phone') || '').toString().trim()));
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!formRef.current) return;
+    if (!ready || !formRef.current) return;
     setStatus('submitting');
+    const data = Object.fromEntries(new FormData(formRef.current).entries()) as Record<string, string>;
 
-    const data = Object.fromEntries(new FormData(formRef.current).entries());
-    // Collect the multi-select automation scope explicitly.
-    const scope = Array.from(
-      formRef.current.querySelectorAll<HTMLInputElement>('input[name="scope"]:checked'),
-    ).map((el) => el.value);
+    const lines = ["Hi Vijay, I'd like a quote.", 'Service: ' + service, 'Name: ' + (data.name || ''), 'Phone: ' + (data.phone || '')];
+    if (data.email) lines.push('Email: ' + data.email);
+    if (data.location) lines.push('Location: ' + data.location);
+    if (data.config) lines.push('Configuration: ' + data.config);
+    if (data.area) lines.push('Area: ' + data.area + ' sq ft');
+    if (data.stage) lines.push('Stage: ' + data.stage);
+    if (data.notes) lines.push('Notes: ' + data.notes);
+    setWaHref('https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(lines.join('\n')));
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, service, scope }),
+        body: JSON.stringify({ ...data, service, message: data.notes || '', 'cf-turnstile-response': token }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('success');
@@ -72,160 +75,91 @@ export default function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="flex flex-col gap-4 rounded border border-earth bg-paper-2 p-6" role="status">
-        <div className="flex items-center gap-2 text-earth">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="1.3" />
-            <path d="M6.5 11.5l3 3 6-6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <h2 className="type-h3 text-ink">{success.heading}</h2>
+      <div className="border border-copper bg-card p-9" role="status">
+        <div className="mono text-[11px] tracking-[0.16em] text-copper">{f.success.tag}</div>
+        <div className="mt-3.5 text-[26px] font-semibold tracking-tight text-ink">{f.success.heading}</div>
+        <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-body">{f.success.body}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-copper px-6 py-3.5">{f.success.whatsapp}</a>
+          <button type="button" onClick={() => setStatus('idle')} className="btn btn-outline-light px-6 py-3.5">{f.success.edit}</button>
         </div>
-        <p className="type-body text-ink-soft">{success.body}</p>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-fit items-center justify-center gap-2 rounded bg-copper px-5 py-3 type-body text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-copper/90"
-        >
-          {success.button}
-        </a>
       </div>
     );
   }
 
-  const busy = status === 'submitting';
-
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="flex flex-col gap-6" noValidate>
-      {/* Service toggle */}
-      <fieldset className="flex flex-col gap-2">
-        <legend className="type-body text-sm font-medium text-ink">{labels.service}</legend>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-rule bg-rule">
-          {services.map((s) => (
+    <form ref={formRef} onSubmit={onSubmit} onInput={onFormInput} className="grid gap-[22px]" noValidate>
+      {/* Service */}
+      <div className="grid gap-2.5">
+        <span className={labelCls}>{f.labels.service}</span>
+        <div className="flex flex-wrap gap-2.5">
+          {f.services.map((s) => (
             <button
-              key={s.value}
+              key={s}
               type="button"
-              onClick={() => setService(s.value as Service)}
-              aria-pressed={service === s.value}
+              onClick={() => setService(s)}
+              aria-pressed={service === s}
               className={
-                'type-data px-4 py-3 transition-colors duration-150 ' +
-                (service === s.value ? 'bg-field text-copper' : 'bg-paper-2 text-ink-soft hover:text-copper')
+                'rounded border px-[18px] py-3 text-[15px] font-medium transition-colors ' +
+                (service === s ? 'border-copper bg-copper text-white' : 'border-line bg-card text-ink hover:border-copper')
               }
-            >
-              {s.label}
-            </button>
+            >{s}</button>
           ))}
         </div>
-      </fieldset>
-
-      {/* Shared fields */}
-      <Field label={labels.name}>
-        <input name="name" type="text" required autoComplete="name" className={fieldClass} />
-      </Field>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <Field label={labels.phone}>
-          <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" className={fieldClass} />
-        </Field>
-        <Field label={labels.email}>
-          <input name="email" type="email" autoComplete="email" className={fieldClass} />
-        </Field>
       </div>
-      <Field label={labels.location}>
-        <input name="location" type="text" className={fieldClass} />
-      </Field>
 
-      {/* Electrical branch */}
-      {service === 'electrical' && (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <Field label={labels.config}>
-            <select name="config" className={fieldClass} defaultValue="">
-              <option value="" disabled>—</option>
-              {options.config.map((o) => (
-                <option key={o} value={o}>{o}</option>
-              ))}
-            </select>
-          </Field>
-          <Field label={labels.area}>
-            <input name="area" type="number" min="0" inputMode="numeric" className={fieldClass} />
-          </Field>
-          <Field label={labels.stage}>
-            <select name="stage" className={fieldClass} defaultValue="">
-              <option value="" disabled>—</option>
-              {options.stage.map((o) => (
-                <option key={o} value={o}>{o}</option>
-              ))}
-            </select>
-          </Field>
-        </div>
-      )}
-
-      {/* Automation branch */}
-      {service === 'automation' && (
-        <div className="flex flex-col gap-6">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <Field label={labels.propertyType}>
-              <select name="propertyType" className={fieldClass} defaultValue="">
-                <option value="" disabled>—</option>
-                {options.propertyType.map((o) => (
-                  <option key={o} value={o}>{o}</option>
-                ))}
-              </select>
-            </Field>
-            <Field label={labels.control}>
-              <select name="control" className={fieldClass} defaultValue="">
-                <option value="" disabled>—</option>
-                {options.control.map((o) => (
-                  <option key={o} value={o}>{o}</option>
-                ))}
-              </select>
-            </Field>
-          </div>
-          <fieldset className="flex flex-col gap-3">
-            <legend className="type-body text-sm font-medium text-ink">{labels.scope}</legend>
-            <div className="grid grid-cols-2 gap-3">
-              {options.scope.map((o) => (
-                <label key={o} className="flex items-center gap-2 type-body text-sm text-ink-soft">
-                  <input type="checkbox" name="scope" value={o} className="h-4 w-4 rounded border-rule bg-field accent-copper" />
-                  {o}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-      )}
-
-      <Field label={labels.message}>
-        <textarea name="message" rows={4} className={fieldClass} />
-      </Field>
-
-      {/* Honeypot — hidden from humans; a filled value marks the submission as spam. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label>
-          Company
-          <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+      <div className="grid gap-[22px] sm:grid-cols-2">
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.name}</span><input className={inputCls} type="text" name="name" required autoComplete="name" placeholder={f.placeholders.name} /></label>
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.phone}</span><input className={inputCls} type="tel" name="phone" required inputMode="tel" autoComplete="tel" placeholder={f.placeholders.phone} /></label>
+      </div>
+      <div className="grid gap-[22px] sm:grid-cols-2">
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.email} <span className="text-muted-2">· {f.labels.emailOptional}</span></span><input className={inputCls} type="email" name="email" autoComplete="email" placeholder={f.placeholders.email} /></label>
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.location}</span><input className={inputCls} type="text" name="location" placeholder={f.placeholders.location} /></label>
+      </div>
+      <div className="grid gap-[22px] sm:grid-cols-3">
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.config}</span>
+          <select className={inputCls} name="config" defaultValue=""><option value="">—</option>{f.config.map((o) => <option key={o} value={o}>{o}</option>)}</select>
+        </label>
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.area}</span><input className={inputCls} type="number" name="area" min="100" step="50" inputMode="numeric" placeholder={f.placeholders.area} /></label>
+        <label className="grid gap-2"><span className={labelCls}>{f.labels.stage}</span>
+          <select className={inputCls} name="stage" defaultValue=""><option value="">—</option>{f.stage.map((o) => <option key={o} value={o}>{o}</option>)}</select>
         </label>
       </div>
+      <label className="grid gap-2"><span className={labelCls}>{f.labels.notes}</span><textarea className={inputCls + ' resize-y'} name="notes" rows={4} placeholder={f.placeholders.notes}></textarea></label>
 
-      {/* Cloudflare Turnstile — renders when a site key is configured. */}
-      {sitekey ? (
-        <div className="cf-turnstile" data-sitekey={sitekey} data-theme="dark"></div>
-      ) : (
-        <p className="type-caption">Spam protection (Turnstile) activates once the site key is configured.</p>
-      )}
+      {/* Honeypot */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Company<input name="company" type="text" tabIndex={-1} autoComplete="off" /></label></div>
+
+      {/* Spam check */}
+      <div className="flex max-w-[360px] items-center justify-between gap-4 border border-line bg-card px-[18px] py-4">
+        {sitekey ? (
+          <div className="cf-turnstile" data-sitekey={sitekey} data-theme="light" data-callback="onTurnstileToken" data-expired-callback="onTurnstileExpired"></div>
+        ) : (
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setVerified((v) => !v)}
+              aria-label="Verify you are human"
+              className={'h-[22px] w-[22px] rounded border text-[13px] leading-none text-white ' + (verified ? 'border-copper bg-copper' : 'border-disabled bg-card')}
+            >{verified ? '✓' : ''}</button>
+            <span className="text-[14px] text-body-2">{verified ? f.verifiedLabel : f.verifyLabel}</span>
+          </div>
+        )}
+        <span className="mono text-[10px] tracking-[0.12em] text-muted-2">TURNSTILE</span>
+      </div>
 
       {status === 'error' && (
-        <p className="rounded border border-rule bg-paper-2 px-4 py-3 type-body text-sm text-ink" role="alert">
-          {errorCopy}
-        </p>
+        <p className="rounded border border-line bg-card px-4 py-3 text-[15px] text-ink" role="alert">{f.error}</p>
       )}
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="inline-flex w-fit items-center justify-center rounded bg-copper px-5 py-3 type-body text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-copper/90 disabled:cursor-not-allowed disabled:bg-rule disabled:text-ink-soft"
-      >
-        {busy ? submitting : submit}
-      </button>
+      <div className="flex flex-wrap items-center gap-5">
+        <button
+          type="submit"
+          disabled={!ready || status === 'submitting'}
+          className={'rounded px-[30px] py-[17px] text-[16px] font-semibold text-white transition-colors ' + (ready && status !== 'submitting' ? 'cursor-pointer bg-copper hover:bg-copper-hi' : 'cursor-not-allowed bg-disabled')}
+        >{status === 'submitting' ? f.submitting : f.submit}</button>
+        <span className="mono text-[11px] tracking-[0.1em] text-muted">{hint}</span>
+      </div>
     </form>
   );
 }

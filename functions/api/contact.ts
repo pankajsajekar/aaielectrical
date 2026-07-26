@@ -74,7 +74,7 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
     return json(400, { ok: false, error: 'missing_required' });
   }
 
-  const service = payload.service === 'automation' ? 'automation' : 'electrical';
+  const service = cap(payload.service, MAX.short) || 'Electrical wiring';
   const fields: Record<string, string> = {
     Service: service,
     Name: name,

@@ -1,48 +1,108 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import SpecList from '../components/SpecList.astro';
-import CtaBand from '../components/CtaBand.astro';
-import SystemDiagram from '../components/SystemDiagram.astro';
+import GridBg from '../components/GridBg.astro';
+import Slot from '../components/Slot.astro';
 import automation from '../content/automation.json';
-
-const { meta, eyebrow, h1, intro, protocols, diagramCaption, capabilities, note, cta } = automation;
+const { meta, hero, capabilities, stack, compare, delivery } = automation;
 ---
-
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/automation">
-  <!-- Hero -->
-  <Section aria-label="Smart automation">
-    <span class="type-data text-copper">{eyebrow}</span>
-    <h1 class="type-h1 mt-5 max-w-[18ch] text-ink">{h1}</h1>
-    <p class="mt-6 max-w-prose type-body text-ink-soft">{intro}</p>
-
-    <!-- Protocol row — mono pills with hairline borders. -->
-    <ul class="mt-8 flex flex-wrap gap-3">
-      {protocols.map((p) => (
-        <li class="type-data rounded border border-rule px-4 py-2 text-ink">{p}</li>
-      ))}
-    </ul>
-  </Section>
-
-  <!-- System diagram — the page centrepiece. -->
-  <Section aria-label="System diagram">
-    <p class="mb-6 type-data text-ink-soft">{diagramCaption}</p>
-    <SystemDiagram />
-    <p class="mt-6 type-data text-earth">{note}</p>
-  </Section>
-
-  <!-- Capability blocks -->
-  <Section aria-label="Capabilities">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-      {capabilities.map((cap) => (
-        <div class="flex flex-col gap-4" data-reveal>
-          <h2 class="type-h3 text-ink">{cap.title}</h2>
-          <p class="type-body text-sm text-ink-soft">{cap.description}</p>
-          <SpecList title={cap.specs.title} items={cap.specs.items} class="mt-1" />
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-paper/10">
+    <GridBg />
+    <div class="relative mx-auto grid max-w-content items-center gap-10 px-5 py-16 md:px-8 md:py-[84px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div>
+        <div class="eyebrow tracking-[0.2em] text-dim-4">{hero.eyebrow}</div>
+        <h1 class="h-page mt-6 max-w-[16ch]">{hero.h1}</h1>
+        <p class="mt-6 max-w-[52ch] text-[19px] leading-relaxed text-dim">{hero.intro}</p>
+        <div class="mt-9 flex flex-wrap gap-3.5">
+          <a href={hero.primary.href} class="btn btn-copper px-[26px] py-4">{hero.primary.label}</a>
+          <a href={hero.secondary.href} class="btn btn-outline-dark px-[26px] py-4">{hero.secondary.label}</a>
         </div>
-      ))}
+      </div>
+      <div class="h-[300px] sm:h-[400px] lg:h-[440px]"><Slot label={hero.slot} /></div>
     </div>
-  </Section>
+  </section>
 
-  <CtaBand line={cta.line} subline={cta.subline} button={cta.button} />
+  <!-- CAPABILITIES -->
+  <section class="bg-paper text-ink">
+    <div class="mx-auto max-w-content px-5 py-20 md:px-8 md:py-24">
+      <div class="eyebrow text-muted">{capabilities.eyebrow}</div>
+      <h2 class="h-xl mb-11 mt-4">{capabilities.h2}</h2>
+      <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {capabilities.items.map((c) => (
+          <div class="bg-paper p-8">
+            <div class="mono text-[11px] tracking-[0.14em] text-copper">{c.k}</div>
+            <h3 class="mt-4 text-[24px] font-semibold tracking-tight">{c.title}</h3>
+            <p class="mt-2.5 max-w-[44ch] text-[16px] leading-relaxed text-body">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="bg-night text-paper">
+    <div class="mx-auto grid max-w-content items-start gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div>
+        <div class="eyebrow text-dim-3">{stack.eyebrow}</div>
+        <h2 class="h-lg mt-4 max-w-[14ch]">{stack.h2}</h2>
+        <p class="mt-5 max-w-[40ch] text-[16px] leading-relaxed text-dim">{stack.body}</p>
+      </div>
+      <div class="border border-paper/[0.14]">
+        {stack.rows.map((r, i) => (
+          <div class:list={['grid grid-cols-[0.7fr_1.3fr] gap-6 px-[26px] py-5', i < stack.rows.length - 1 && 'border-b border-paper/10']}>
+            <span class="mono text-[13px] text-copper">{r.proto}</span>
+            <span class="text-[16px] text-dim">{r.desc}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CUSTOM -->
+  <section class="bg-paper text-ink">
+    <div class="mx-auto max-w-content px-5 py-20 md:px-8 md:py-24">
+      <div class="eyebrow text-muted">{compare.eyebrow}</div>
+      <h2 class="h-xl mb-10 mt-4">{compare.h2}</h2>
+      <div class="grid gap-px border border-line bg-line md:grid-cols-2">
+        <div class="bg-paper-2 p-8">
+          <div class="mono text-[11px] tracking-[0.14em] text-muted">{compare.kit.label}</div>
+          <ul class="mt-5 list-none p-0">
+            {compare.kit.items.map((it) => <li class="border-t border-line py-3 text-[16px] text-body">{it}</li>)}
+          </ul>
+        </div>
+        <div class="bg-ink p-8 text-paper">
+          <div class="mono text-[11px] tracking-[0.14em] text-copper">{compare.built.label}</div>
+          <ul class="mt-5 list-none p-0">
+            {compare.built.items.map((it) => <li class="border-t border-paper/[0.14] py-3 text-[16px] text-dim">{it}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {compare.gallery.map((g) => (
+          <figure class="m-0">
+            <div class="h-[220px] md:h-[240px]"><Slot label={g.slot} /></div>
+            <figcaption class="mt-3 text-[14px] text-body">{g.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="border-t border-line-2 bg-paper text-ink">
+    <div class="mx-auto max-w-content px-5 py-20 md:px-8 md:py-24">
+      <div class="eyebrow text-muted">{delivery.eyebrow}</div>
+      <h2 class="h-lg mb-11 mt-4">{delivery.h2}</h2>
+      <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {delivery.steps.map((st) => (
+          <div class="bg-card px-6 py-[30px]">
+            <div class="mono text-[12px] text-copper">{st.n}</div>
+            <div class="mt-3 text-[19px] font-semibold">{st.title}</div>
+            <p class="mt-2 text-[15px] leading-[1.55] text-body">{st.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,48 +1,80 @@
 {
   "meta": {
     "title": "Contact — Request an Electrical or Automation Quote in Mumbai & Pune",
-    "description": "Request an electrical or automation quote across Mumbai, Thane, and Pune. Free site visit, quote within 24 hours."
+    "description": "Send a few details and get an itemised quote within 24 hours. Free site visits across Mumbai, Thane and Navi Mumbai."
   },
-  "eyebrow": "CONTACT · MUMBAI · THANE · PUNE",
-  "h1": "Get a quote.",
-  "intro": "Send the details below, or call directly. Quotes usually come back within 24 hours, and site visits are free across Mumbai, Thane, and Navi Mumbai.",
-  "services": [
-    { "value": "electrical", "label": "Electrical wiring" },
-    { "value": "automation", "label": "Smart automation" }
-  ],
-  "labels": {
-    "service": "Service needed",
-    "name": "Your name",
-    "phone": "Phone number",
-    "email": "Email (optional)",
-    "location": "Location or society name",
-    "config": "Flat configuration",
-    "area": "Approximate area (sq ft)",
-    "stage": "Project stage",
-    "propertyType": "Property type",
-    "scope": "What do you need automated?",
-    "control": "Preferred control",
-    "message": "Anything else we should know"
+  "hero": {
+    "eyebrow": "CONTACT · FREE SITE VISIT",
+    "h1": "Tell us about the flat.",
+    "intro": "Send a few details and you'll have an itemised quote within 24 hours. For anything urgent, calling is faster than the form.",
+    "cards": [
+      { "k": "CALL", "big": "+91 77988 62721", "sub": "Mon–Sat, 9:00–19:00", "kind": "phone" },
+      { "k": "WHATSAPP", "big": "Send photos directly", "sub": "Floor plan or site photos welcome", "kind": "whatsapp" },
+      { "k": "EMAIL", "big": "info@aaielectrical.in", "sub": "Replies within one working day", "kind": "email" }
+    ]
   },
-  "options": {
-    "config": ["1RK", "1BHK", "2BHK", "3BHK", "4BHK+"],
-    "stage": ["New construction", "Renovation", "Repair"],
-    "propertyType": ["Flat", "Villa", "Commercial"],
-    "scope": ["Lighting", "Scene control", "Sensors", "Curtains / blinds", "Security", "HVAC"],
-    "control": ["Mobile app", "Wall panel", "Both"]
+  "form": {
+    "eyebrow": "QUOTE REQUEST",
+    "h2": "Enough detail to price it properly",
+    "services": ["Electrical wiring", "Smart automation", "Both"],
+    "labels": {
+      "service": "SERVICE NEEDED",
+      "name": "YOUR NAME",
+      "phone": "PHONE NUMBER",
+      "email": "EMAIL",
+      "emailOptional": "OPTIONAL",
+      "location": "LOCATION OR SOCIETY NAME",
+      "config": "FLAT CONFIGURATION",
+      "area": "APPROX. AREA (SQ FT)",
+      "stage": "PROJECT STAGE",
+      "notes": "ANYTHING ELSE WE SHOULD KNOW"
+    },
+    "placeholders": {
+      "name": "Full name",
+      "phone": "10-digit mobile",
+      "email": "you@example.com",
+      "location": "e.g. Ghodbunder Road, Thane",
+      "area": "e.g. 950",
+      "notes": "Timeline, false ceiling, inverter or stabiliser needs, existing DB condition."
+    },
+    "config": ["1RK", "1BHK", "2BHK", "3BHK", "4BHK", "Villa / bungalow", "Commercial / other"],
+    "stage": ["Under construction", "Possession received", "Interiors ongoing", "Renovation", "Rewiring old flat", "Automation retrofit"],
+    "submit": "Request a quote",
+    "submitting": "Sending…",
+    "verifyLabel": "I'm not a robot",
+    "verifiedLabel": "Verified — you're human",
+    "hints": {
+      "needVerify": "COMPLETE THE SPAM CHECK TO SEND",
+      "ready": "QUOTE WITHIN 24 HOURS",
+      "needFields": "NAME AND PHONE ARE ENOUGH TO START"
+    },
+    "success": {
+      "tag": "REQUEST SENT",
+      "heading": "Thanks — your request is on its way.",
+      "body": "Vijay will reply within 24 hours. You can also send the same details on WhatsApp with a floor plan or photos — it's the fastest way to an accurate quote.",
+      "whatsapp": "Send on WhatsApp",
+      "edit": "Edit details"
+    },
+    "error": "Couldn't send that. Check your connection and try again, or call +91 77988 62721."
   },
-  "submit": "Send request",
-  "submitting": "Sending…",
-  "success": {
-    "heading": "Request received.",
-    "body": "Vijay will get back to you within 24 hours. If you have a floorplan or photos, send them over on WhatsApp — it's the fastest way to get an accurate quote.",
-    "button": "Send your floorplan on WhatsApp"
-  },
-  "error": "Couldn't send that. Check your connection and try again, or call +91 7798862721.",
-  "sidebar": {
-    "heading": "DIRECT",
-    "hoursLabel": "HOURS",
-    "areasLabel": "SERVICE AREAS",
-    "licenceLabel": "LICENCE"
+  "aside": {
+    "next": {
+      "label": "WHAT HAPPENS NEXT",
+      "rows": [
+        { "d": "DAY 0", "t": "Call back to confirm scope and fix a visit slot" },
+        { "d": "DAY 1", "t": "Free site visit — measurements and load check" },
+        { "d": "DAY 2", "t": "Itemised quote and circuit layout by email" }
+      ]
+    },
+    "share": {
+      "label": "HELPFUL TO SHARE",
+      "items": ["Floor plan, even a builder's PDF", "Photos of the existing DB, if rewiring", "Sanctioned load from your bill", "When possession or interior work starts"]
+    },
+    "emergency": {
+      "label": "EMERGENCY",
+      "title": "Tripping board or burning smell?",
+      "body": "Switch off the main and call. Emergency callouts in Thane and Mumbai are attended on request outside working hours.",
+      "cta": "Call +91 77988 62721"
+    }
   }
 }

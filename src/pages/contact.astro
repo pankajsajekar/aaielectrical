@@ -1,61 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
+import GridBg from '../components/GridBg.astro';
 import ContactForm from '../components/ContactForm.tsx';
-import contact from '../content/contact.json';
 import site from '../content/site.json';
+import contact from '../content/contact.json';
 
-const { meta, eyebrow, h1, intro, sidebar } = contact;
-
-// Public site key is safe to expose; the secret lives only in the Pages Function.
+const { meta, hero, aside } = contact;
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+const waHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMessage)}`;
+const cardHref = (kind: string) => (kind === 'phone' ? site.phoneHref : kind === 'whatsapp' ? waHref : `mailto:${site.email}`);
 ---
-
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/contact">
-  {sitekey && (
-    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  )}
+  {sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
-  <Section aria-label="Contact intro">
-    <span class="type-data text-copper">{eyebrow}</span>
-    <h1 class="type-h1 mt-5 text-ink">{h1}</h1>
-    <p class="mt-6 max-w-prose type-body text-ink-soft">{intro}</p>
-  </Section>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-paper/10">
+    <GridBg />
+    <div class="relative mx-auto max-w-content px-5 py-16 md:px-8 md:py-[84px]">
+      <div class="eyebrow tracking-[0.2em] text-dim-4">{hero.eyebrow}</div>
+      <h1 class="h-page mt-6 max-w-[20ch]">{hero.h1}</h1>
+      <p class="mt-6 max-w-[54ch] text-[19px] leading-relaxed text-dim">{hero.intro}</p>
+      <div class="mt-12 grid gap-px border border-paper/[0.14] bg-paper/[0.14] sm:grid-cols-2 lg:grid-cols-3">
+        {hero.cards.map((c) => (
+          <a href={cardHref(c.kind)} target={c.kind === 'whatsapp' ? '_blank' : undefined} rel={c.kind === 'whatsapp' ? 'noopener noreferrer' : undefined} class="block bg-night p-7 text-paper transition-colors hover:bg-ink-2 hover:text-paper">
+            <div class="mono text-[11px] tracking-[0.14em] text-dim-3">{c.k}</div>
+            <div class="mt-3 text-[24px] font-semibold tracking-tight">{c.big}</div>
+            <div class="mt-1.5 text-[14px] text-dim">{c.sub}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <Section aria-label="Contact form and details" divider={false}>
-    <div class="grid grid-cols-1 gap-12 md:grid-cols-[1fr_20rem] md:gap-0 md:divide-x md:divide-rule">
-      <!-- Form -->
-      <div class="md:pr-12">
-        <ContactForm client:visible sitekey={sitekey} whatsappHref={whatsappHref} />
+  <!-- FORM + ASIDE -->
+  <section class="bg-paper text-ink">
+    <div class="mx-auto grid max-w-content gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div>
+        <div class="eyebrow text-muted">{contact.form.eyebrow}</div>
+        <h2 class="h-md mb-8 mt-4">{contact.form.h2}</h2>
+        <ContactForm client:load sitekey={sitekey} whatsapp={site.whatsapp} />
       </div>
 
-      <!-- Direct details, all mono -->
-      <aside class="flex flex-col gap-8 md:pl-12">
-        <div class="flex flex-col gap-3">
-          <span class="type-data text-ink-soft">{sidebar.heading}</span>
-          <a href={site.phoneHref} class="type-data text-ink transition-colors hover:text-copper">{site.phone}</a>
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="type-data text-ink transition-colors hover:text-copper">WHATSAPP</a>
-          <a href={`mailto:${site.email}`} class="type-body text-sm text-ink-soft transition-colors hover:text-copper">{site.email}</a>
+      <aside class="grid gap-6 self-start">
+        <div class="border border-line bg-card p-7">
+          <div class="mono text-[11px] tracking-[0.14em] text-muted">{aside.next.label}</div>
+          <div class="mt-4">
+            {aside.next.rows.map((r) => (
+              <div class="grid grid-cols-[52px_1fr] gap-3.5 border-t border-line-2 py-3.5">
+                <span class="mono text-[12px] text-copper">{r.d}</span><span class="text-[15px] text-body-2">{r.t}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div class="flex flex-col gap-2">
-          <span class="type-data text-ink-soft">{sidebar.hoursLabel}</span>
-          <span class="type-body text-sm text-ink-soft">{site.hours}</span>
-        </div>
-        <div class="flex flex-col gap-3">
-          <span class="type-data text-ink-soft">{sidebar.areasLabel}</span>
-          <ul class="flex flex-wrap gap-2">
-            {site.areas.map((area) => (
-              <li class="type-data rounded border border-rule px-3 py-1.5 text-ink-soft">{area}</li>
+        <div class="border border-line bg-card p-7">
+          <div class="mono text-[11px] tracking-[0.14em] text-muted">{aside.share.label}</div>
+          <ul class="mt-4 list-none p-0">
+            {aside.share.items.map((it) => (
+              <li class="flex gap-3 border-t border-line-2 py-[11px] text-[15px] text-body-2"><span class="text-copper">—</span>{it}</li>
             ))}
           </ul>
         </div>
-        <div class="flex flex-col gap-2">
-          <span class="type-data text-ink-soft">{sidebar.licenceLabel}</span>
-          <span class="type-body text-sm text-ink-soft">{site.licence}</span>
-          <span class="type-data text-earth">Lic. No. {site.licenceNo}</span>
+        <div class="border border-line bg-ink p-7 text-paper">
+          <div class="mono text-[11px] tracking-[0.14em] text-dim-3">{aside.emergency.label}</div>
+          <div class="mt-3 text-[20px] font-semibold tracking-tight">{aside.emergency.title}</div>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-dim">{aside.emergency.body}</p>
+          <a href={site.phoneHref} class="btn btn-copper mt-4.5 px-5 py-3.5" style="margin-top:18px">{aside.emergency.cta}</a>
         </div>
       </aside>
     </div>
-  </Section>
+  </section>
 </BaseLayout>

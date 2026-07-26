@@ -1,25 +1,75 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import PortfolioTiles from '../components/PortfolioTiles.astro';
-import Lightbox from '../components/Lightbox.tsx';
-import portfolio from '../content/portfolio.json';
+import GridBg from '../components/GridBg.astro';
+import Slot from '../components/Slot.astro';
 import page from '../content/portfolio-page.json';
-
-const { meta, eyebrow, h1, intro } = page;
+const { meta, hero, groups, cta } = page;
 ---
-
 <BaseLayout title={meta.title} description={meta.description} canonicalPath="/portfolio">
-  <Section aria-label="Portfolio intro">
-    <span class="type-data text-copper">{eyebrow}</span>
-    <h1 class="type-h1 mt-5 text-ink">{h1}</h1>
-    <p class="mt-6 max-w-prose type-body text-ink-soft">{intro}</p>
-  </Section>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-paper/10">
+    <GridBg />
+    <div class="relative mx-auto max-w-content px-5 py-16 md:px-8 md:py-[84px]">
+      <div class="eyebrow tracking-[0.2em] text-dim-4">{hero.eyebrow}</div>
+      <h1 class="h-page mt-6 max-w-[20ch]">{hero.h1}</h1>
+      <p class="mt-6 max-w-[56ch] text-[19px] leading-relaxed text-dim">{hero.intro}</p>
+      <div class="mt-11 flex flex-wrap gap-x-9 gap-y-6 border-t border-paper/10 pt-7">
+        {hero.stats.map((s) => (
+          <div>
+            <div class="text-[32px] font-semibold tracking-tight">{s.v}</div>
+            <div class="mono mt-1.5 text-[11px] tracking-[0.14em] text-dim-3">{s.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <Section aria-label="Projects">
-    <PortfolioTiles items={portfolio} interactive={true} />
-  </Section>
+  <!-- PLATES -->
+  <section class="bg-paper text-ink">
+    <div class="mx-auto max-w-content px-5 py-20 md:px-8 md:py-24">
+      {groups.map((g, gi) => (
+        <div class:list={[gi > 0 && 'mt-16']}>
+          <div class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
+            <h2 class="text-[26px] font-semibold tracking-tight md:text-[34px]">{g.h2}</h2>
+            <span class="mono text-[11px] tracking-[0.14em] text-muted">{g.tag}</span>
+          </div>
 
-  <!-- Lightbox island: renders nothing until a tile is clicked. -->
-  <Lightbox items={portfolio} client:visible />
+          {g.layout === 'feature' ? (
+            <div class="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+              <figure class="m-0">
+                <div class="h-[320px] md:h-[420px]"><Slot label={g.plates[0].slot} /></div>
+                <figcaption class="mt-3 flex justify-between gap-3 text-[15px] text-body"><span>{g.plates[0].cap}</span><span class="mono text-[11px] text-muted">{g.plates[0].ref}</span></figcaption>
+              </figure>
+              <div class="grid gap-6">
+                {[g.plates[1], g.plates[2]].map((p) => (
+                  <figure class="m-0">
+                    <div class="h-[180px] md:h-[198px]"><Slot label={p.slot} /></div>
+                    <figcaption class="mt-2.5 text-[15px] text-body">{p.cap} <span class="mono text-[11px] text-muted">{p.ref}</span></figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div class:list={['mt-8 grid gap-6 sm:grid-cols-2', g.cols]}>
+              {g.plates.map((p) => (
+                <figure class="m-0">
+                  <div class={g.h}><Slot label={p.slot} /></div>
+                  <figcaption class="mt-3 flex justify-between gap-3 text-[15px] text-body"><span>{p.cap}</span><span class="mono text-[11px] text-muted">{p.ref}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+
+      <!-- CTA box -->
+      <div class="mt-14 flex flex-wrap items-center justify-between gap-8 border border-line bg-card p-8">
+        <div>
+          <div class="text-[22px] font-semibold tracking-tight">{cta.title}</div>
+          <p class="mt-2 text-[16px] text-body">{cta.body}</p>
+        </div>
+        <a href={cta.button.href} class="btn btn-dark px-[26px] py-4">{cta.button.label}</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

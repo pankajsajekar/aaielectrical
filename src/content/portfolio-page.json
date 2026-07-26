@@ -1,9 +1,70 @@
 {
   "meta": {
     "title": "Portfolio — Electrical and Automation Projects in Mumbai & Pune",
-    "description": "Completed electrical wiring, distribution board, and smart automation projects across Mumbai, Thane, Navi Mumbai, and Pune."
+    "description": "Completed and in-progress work — first fix, distribution boards, earthing and automation across Thane, Navi Mumbai and Pune."
   },
-  "eyebrow": "SELECTED WORK · MUMBAI · THANE · PUNE",
-  "h1": "Selected work.",
-  "intro": "Wiring, distribution boards, earthing, and automation from projects across Mumbai, Thane, and Pune. Tap any photo to see the detail."
+  "hero": {
+    "eyebrow": "PORTFOLIO · 2022 — 2026",
+    "h1": "Work you can inspect.",
+    "intro": "Photographed on site, mid-job as well as finished — first fix, distribution boards, earthing and automation. References available on request in Thane, Navi Mumbai and Pune.",
+    "stats": [
+      { "v": "25+", "l": "FLATS WIRED" },
+      { "v": "1,600+", "l": "POINTS INSTALLED" },
+      { "v": "6", "l": "CITIES SERVED" },
+      { "v": "0", "l": "SUBCONTRACTED JOBS" }
+    ]
+  },
+  "groups": [
+    {
+      "h2": "First fix and point wiring",
+      "tag": "A · 04 PLATES",
+      "layout": "grid",
+      "cols": "lg:grid-cols-4",
+      "h": "h-[300px] md:h-[340px]",
+      "plates": [
+        { "slot": "Concealed wiring — 3BHK, Thane", "cap": "Concealed conduit and copper through a wall channel — 3BHK, Thane", "ref": "A.01" },
+        { "slot": "Circuit layout marking on brick", "cap": "Circuit routes chalked before chasing — new construction", "ref": "A.02" },
+        { "slot": "Kitchen conduit runs", "cap": "PVC conduit feeding appliance and socket circuits — kitchen", "ref": "A.03" },
+        { "slot": "Wall boxes, pulled cable", "cap": "Switch and socket points at first fix — living room", "ref": "A.04" }
+      ]
+    },
+    {
+      "h2": "Distribution boards and protection",
+      "tag": "B · 03 PLATES",
+      "layout": "feature",
+      "plates": [
+        { "slot": "12-way DB, combed cabling", "cap": "Twelve-way board with combed cabling and double-pole MCBs", "ref": "B.01" },
+        { "slot": "Printed circuit schedule inside DB door", "cap": "Circuit schedule fixed inside the door", "ref": "B.02" },
+        { "slot": "RCCB for wet areas", "cap": "RCCB protecting kitchen and bathroom circuits", "ref": "B.03" }
+      ]
+    },
+    {
+      "h2": "Earthing and safety",
+      "tag": "C · 02 PLATES",
+      "layout": "grid",
+      "cols": "lg:grid-cols-2",
+      "h": "h-[280px] md:h-[320px]",
+      "plates": [
+        { "slot": "Chemical earthing pit — 2m electrode", "cap": "Two-metre chemical earthing electrode with backfill compound", "ref": "C.01" },
+        { "slot": "Earth continuity testing", "cap": "Earth continuity and insulation testing before handover", "ref": "C.02" }
+      ]
+    },
+    {
+      "h2": "Automation installs",
+      "tag": "D · 03 PLATES",
+      "layout": "grid",
+      "cols": "lg:grid-cols-3",
+      "h": "h-[260px] md:h-[300px]",
+      "plates": [
+        { "slot": "Custom controller in enclosure", "cap": "Custom controller — villa, Pune", "ref": "D.01" },
+        { "slot": "RGB scene lighting, living room", "cap": "App-controlled scene lighting", "ref": "D.02" },
+        { "slot": "Sensor install in corridor", "cap": "Motion-sensed corridor lighting", "ref": "D.03" }
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want to see a finished flat in person?",
+    "body": "Site visits to completed jobs in Thane and Navi Mumbai can be arranged with the owner's consent.",
+    "button": { "label": "Arrange a visit", "href": "/contact" }
+  }
 }

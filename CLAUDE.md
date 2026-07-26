@@ -10,16 +10,18 @@ All copy comes from `docs/content.md`.
 ## Non-negotiable rules
 
 1. **No hex values in components.** Every colour comes from the Tailwind config
-   token names defined in `docs/design-system.md`. If a colour you need isn't a
-   token, stop and ask — don't invent one.
-2. **Astro components by default.** React islands are permitted in exactly two
-   places: the portfolio lightbox and the contact form. Nothing else.
+   token names defined in `tailwind.config.mjs` (the "paper/charcoal/copper"
+   redesign palette). If a colour you need isn't a token, stop and ask — don't
+   invent one. (The one decorative exception is the faint blueprint-grid rgba in
+   `GridBg.astro`.)
+2. **Astro components by default.** The contact form (`ContactForm.tsx`) is the
+   only React island. Nothing else. (The portfolio is now a static gallery.)
 3. **All copy lives in `src/content/`** as markdown or JSON. Never hardcode
    user-facing text inside a `.astro` or `.jsx` file.
 4. **All portfolio images are driven by `src/content/portfolio.json`.** Never
    hardcode an image path in markup.
-5. **Border radius is 4px, everywhere.** No exceptions. Sharp corners are the
-   design. Pills, fully-rounded buttons, and `rounded-xl` are wrong here.
+5. **Border radius is 2px, everywhere.** No exceptions. Near-sharp corners are
+   the design. Pills, fully-rounded buttons, and `rounded-xl` are wrong here.
 6. **Borders are hairlines** — `1px solid` using the `line` token. Sections are
    separated by borders, not by whitespace gaps.
 7. **Mobile first.** Over 85% of traffic will be Android phones on mobile data.

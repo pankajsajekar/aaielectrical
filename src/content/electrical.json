@@ -1,77 +1,62 @@
 {
   "meta": {
     "title": "Electrical Wiring Contractor in Mumbai & Pune",
-    "description": "Residential and commercial electrical wiring across Mumbai, Thane, and Pune — concealed piping, DB dressing, MCB and RCCB protection, and earthing."
+    "description": "Full residential wiring for 1RK to 4BHK flats and villas — circuit layout, concealed piping, distribution boards, earthing, testing and a labelled schedule."
   },
-  "eyebrow": "CONTRACTING · MUMBAI · THANE",
-  "h1": "Electrical contracting.",
-  "intro": "Complete residential and commercial electrical work, in the order it happens on site.",
-  "orderCaption": "IN THE ORDER WORK HAPPENS ON SITE",
-  "blocks": [
-    {
-      "index": "01",
-      "title": "Residential wiring",
-      "description": "Full wiring for flats from 1RK to 4BHK, and for villas and commercial units. Circuit loads calculated to the connected load, not estimated.",
-      "image": { "src": "/images/wiring-01.jpg", "alt": "Concealed copper wiring routed through wall conduit in a residential flat during first fix." },
-      "specs": {
-        "title": "INCLUDED",
-        "items": {
-          "CONFIGS": "1RK – 4BHK+",
-          "MATERIAL": "COPPER, ISI-RATED",
-          "LOAD CALC": "INCLUDED",
-          "SCHEDULE": "DOCUMENTED AT HANDOVER"
-        }
-      }
-    },
-    {
-      "index": "02",
-      "title": "Concealed piping and layouts",
-      "description": "Conduit routing planned against the furniture layout so switches and points land where they're actually needed.",
-      "image": { "src": "/images/wiring-03.jpg", "alt": "PVC conduit runs fixed along a wall, planned against the furniture layout before chasing." },
-      "specs": {
-        "title": "INCLUDED",
-        "items": {
-          "CONDUIT": "PVC, ISI-RATED",
-          "DRAWING": "BEFORE WORK STARTS",
-          "POINTS": "CONFIRMED ON SITE",
-          "FINISH": "CHASING INCLUDED"
-        }
-      }
-    },
-    {
-      "index": "03",
-      "title": "DB dressing and protection",
-      "description": "Distribution boards laid out, labelled, and protected properly. MCBs sized per circuit, RCCB on every wet area.",
-      "image": { "src": "/images/db-panel-01.jpg", "alt": "A neatly dressed distribution board with combed cabling, labelled circuits, and double-pole MCBs." },
-      "specs": {
-        "title": "INCLUDED",
-        "items": {
-          "BOARDS": "4 TO 24-WAY",
-          "MCB": "SIZED PER CIRCUIT",
-          "RCCB": "KITCHEN & BATH",
-          "SCHEDULE": "LABELLED IN DOOR"
-        }
-      }
-    },
-    {
-      "index": "04",
-      "title": "Earthing and stabilisers",
-      "description": "Proper earthing is what makes everything above it safe. Chemical or plate earthing to spec, with a measured resistance reading at handover.",
-      "image": { "src": "/images/earthing-01.jpg", "alt": "A chemical earthing electrode installed in a pit with backfill compound before covering." },
-      "specs": {
-        "title": "INCLUDED",
-        "items": {
-          "EARTHING": "CHEMICAL / PLATE",
-          "RESISTANCE": "TESTED & RECORDED",
-          "BACKUP": "STABILISER / INVERTER",
-          "SURGE": "AVAILABLE"
-        }
-      }
-    }
-  ],
-  "cta": {
-    "line": "Wiring a new flat or rewiring an old one?",
-    "subline": "FREE SITE VISIT · QUOTE WITHIN 24 HOURS",
-    "button": { "label": "Request an electrical quote", "href": "/contact?service=electrical" }
+  "hero": {
+    "eyebrow": "01 / ELECTRICAL CONTRACTING",
+    "h1": "Wiring that follows a drawing.",
+    "intro": "Full residential wiring for 1RK to 4BHK flats and villas — circuit layout, concealed piping, distribution board, earthing, testing and a labelled circuit schedule at handover.",
+    "primary": { "label": "Get an itemised quote", "href": "/contact" },
+    "secondary": { "label": "See wiring work", "href": "/portfolio" },
+    "slot": "First-fix conduit run photo"
+  },
+  "scope": {
+    "eyebrow": "SCOPE OF WORK",
+    "h2": "What we install",
+    "note": "Every line item below appears on your quote with quantities, so nothing is added later.",
+    "groups": [
+      { "k": "A · FIRST FIX", "title": "Layout and piping", "items": ["Circuit layout drawing and load calculation", "Wall chasing and concealed PVC conduit", "Switch and socket box setting", "Copper cable pulling, colour-coded"] },
+      { "k": "B · DISTRIBUTION", "title": "Boards and protection", "items": ["DB sizing, 8-way to 16-way", "Double-pole MCB per circuit", "RCCB on kitchen and wet areas", "Combed dressing and printed schedule"] },
+      { "k": "C · SAFETY", "title": "Earthing and testing", "items": ["Chemical earthing pit, 2 m electrode", "Stabiliser and inverter wiring", "Earth continuity and insulation tests", "Point-by-point handover walkthrough"] }
+    ]
+  },
+  "jobs": {
+    "eyebrow": "TYPICAL JOB SIZES",
+    "h2": "Points, boards, timelines",
+    "cols": ["PROPERTY", "TYPICAL POINTS", "DB SIZE", "SITE DAYS"],
+    "rows": [
+      ["1RK / 1BHK", "28–40", "8-way", "4–6"],
+      ["2BHK", "45–65", "12-way", "6–9"],
+      ["3BHK", "70–95", "12–16-way", "9–14"],
+      ["4BHK / villa", "100+", "16-way, sub-DB", "14–21"]
+    ],
+    "note": "INDICATIVE ONLY · FINAL COUNTS CONFIRMED AT THE SITE VISIT"
+  },
+  "materials": {
+    "eyebrow": "MATERIALS",
+    "h2": "ISI-rated, billed at cost.",
+    "body": "Materials are purchased on your behalf and invoiced at cost with the bills attached. You choose the brand tier; we won't substitute it on site.",
+    "items": [
+      { "k": "CABLE", "v": "Multi-strand copper, FR / FRLS" },
+      { "k": "CONDUIT", "v": "ISI PVC, heavy gauge" },
+      { "k": "PROTECTION", "v": "Double-pole MCB, 30 mA RCCB" },
+      { "k": "ACCESSORIES", "v": "Modular plates, your brand choice" }
+    ],
+    "gallery": [
+      { "slot": "Conduit chasing", "cap": "Wall chasing before plaster" },
+      { "slot": "Cable pulling", "cap": "Colour-coded copper pulling" },
+      { "slot": "Finished DB", "cap": "Dressed and labelled DB" }
+    ]
+  },
+  "faq": {
+    "eyebrow": "COMMON QUESTIONS",
+    "h2": "Before you ask",
+    "items": [
+      { "q": "Can you work alongside my interior contractor?", "a": "Yes. First fix is scheduled with the civil and false-ceiling work so nothing has to be reopened later." },
+      { "q": "Do you rewire occupied flats?", "a": "Yes — room by room, with power restored each evening. Surface casing is used where chasing isn't practical." },
+      { "q": "What happens if a point is added mid-job?", "a": "It's priced at the same per-point rate as the original quote and shown as an addendum you approve in writing." },
+      { "q": "Is there a warranty?", "a": "Two years on workmanship. Manufacturer warranty applies to MCBs, RCCBs and accessories." }
+    ]
   }
 }

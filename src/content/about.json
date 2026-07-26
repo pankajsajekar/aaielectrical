@@ -1,33 +1,56 @@
 {
   "meta": {
     "title": "About — Engineering-led Electrical Contracting in Mumbai & Pune",
-    "description": "Engineering-led electrical contracting across Mumbai, Thane, and Pune. Qualifications, licensing, and how projects are planned and documented."
+    "description": "AAI Electrical is a licensed single-proprietor contracting practice based in Thane, working across the Mumbai Metropolitan Region and Pune."
   },
-  "eyebrow": "ABOUT · VIJAY PATIL",
-  "h1": "Engineering-led electrical contracting.",
-  "timeline": [
-    { "year": "20XX", "title": "BE Electrical Engineering", "institution": "[University]" },
-    { "year": "20XX", "title": "PG Diploma in IoT and Embedded Systems", "institution": "CDAC" },
-    { "year": "20XX", "title": "Licensed as an electrical contractor", "institution": "Govt. of Maharashtra" },
-    { "year": "20XX", "title": "AAI Electrical Contractor founded", "institution": "Thane" }
-  ],
-  "portrait": {
-    "src": "/images/about-portrait.jpg",
-    "alt": "Vijay Patil, licensed electrical contractor, working on a distribution board on site."
+  "hero": {
+    "eyebrow": "ABOUT · VIJAY, PROPRIETOR",
+    "h1": "One engineer, start to handover.",
+    "intro": "AAI Electrical is a licensed single-proprietor contracting practice. The person who draws your circuit layout is the person who pulls the cable, dresses the board and hands over the schedule.",
+    "slot": "Portrait on site, with DB or drawings"
   },
-  "body": [
-    "Vijay Patil started AAI Electrical Contractor after training in both electrical engineering and embedded systems. The combination is unusual in residential contracting: most electricians can wire a flat, and most automation installers can configure a hub, but very few can design the circuit layout and build the controller that runs on top of it.",
-    "Every project starts with a drawing. Circuit loads are calculated before any conduit goes into a wall, the distribution board is planned around how the family actually uses the space, and the layout is handed over documented so the next person who opens that panel knows what they're looking at.",
-    "Materials are ISI-rated only. Work is tested and certified before handover."
-  ],
-  "certifications": {
-    "title": "QUALIFICATIONS",
-    "items": {
-      "DEGREE": "BE ELECTRICAL",
-      "PG DIPLOMA": "CDAC — IOT",
-      "LICENCE": "MH/EC/XXXXXX",
-      "MATERIALS": "ISI-RATED ONLY"
-    }
+  "background": {
+    "eyebrow": "BACKGROUND",
+    "lead": "Most flats are wired by whoever the builder had available that week. There is no drawing, no load calculation, and no record of which MCB feeds which room.",
+    "body1": "That is the gap this practice closes. Measure the load, draw the circuits, agree the layout, then install to it — nothing decided by guesswork on the wall.",
+    "cards": [
+      { "k": "INSTEAD OF NO DRAWING", "title": "A circuit layout you approve", "desc": "Drawn before a wall is opened, walked through room by room, and installed exactly as agreed." },
+      { "k": "INSTEAD OF GUESSED LOADS", "title": "A load sheet per circuit", "desc": "Every circuit sized to what will actually run on it — AC, geyser, kitchen, inverter backup." },
+      { "k": "INSTEAD OF NO RECORD", "title": "A labelled board schedule", "desc": "Printed inside the DB door, so any electrician after us knows which MCB feeds which room." }
+    ],
+    "body2": "Four years on site, 25-plus flats and villas wired end to end — with automation designed into the first fix, not bolted on afterwards."
   },
-  "areasHeading": "SERVICE AREAS"
+  "commitments": {
+    "eyebrow": "HOW WE WORK",
+    "h2": "Four commitments",
+    "items": [
+      { "n": "01", "title": "Nothing is subcontracted", "desc": "The same hands are on your job from the first visit to the final test. Helpers assist; they don't decide." },
+      { "n": "02", "title": "The quote is the price", "desc": "Itemised per point and per fitting. Additions are approved in writing before they're installed." },
+      { "n": "03", "title": "You get the documentation", "desc": "Circuit layout, load sheet and a labelled schedule inside the board — so the next electrician isn't guessing." },
+      { "n": "04", "title": "Safety isn't an upgrade", "desc": "Proper earthing, RCCB on wet areas and double-pole MCBs are standard on every job, not line items to remove." }
+    ]
+  },
+  "credentials": {
+    "eyebrow": "CREDENTIALS",
+    "h2": "Qualified, licensed, accountable.",
+    "body": "Licence and qualification documents are shared with the quote, and originals can be verified at the site visit.",
+    "rows": [
+      { "k": "DEGREE", "title": "BE Electrical Engineering", "sub": "University · 20XX" },
+      { "k": "DIPLOMA", "title": "PG Diploma, IoT and Embedded Systems", "sub": "CDAC · 20XX" },
+      { "k": "LICENCE", "title": "Licensed Electrical Contractor", "sub": "Govt. of Maharashtra · Lic. No. MH/EC/XXXXXX" }
+    ]
+  },
+  "areas": {
+    "eyebrow": "WHERE WE WORK",
+    "h2": "Based in Thane, working across MMR and Pune.",
+    "body": "Site visits are free within the Mumbai Metropolitan Region. Pune jobs are scheduled in blocks, so plan a little further ahead.",
+    "items": [
+      { "name": "Mumbai", "tag": "FREE VISIT" },
+      { "name": "Thane", "tag": "BASE · SAME DAY" },
+      { "name": "Navi Mumbai", "tag": "FREE VISIT" },
+      { "name": "Kalyan-Dombivli", "tag": "FREE VISIT" },
+      { "name": "Mira-Bhayandar", "tag": "FREE VISIT" },
+      { "name": "Pune", "tag": "SCHEDULED BLOCKS" }
+    ]
+  }
 }
